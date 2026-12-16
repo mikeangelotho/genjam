@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GENJAM // Hardware Audio Rack &amp; Neural Jammer</title>
+  <link rel="stylesheet" href="./css/rack-theme.css">
+  <link rel="stylesheet" href="./css/controls.css">
+  <link rel="stylesheet" href="./css/layout.css">
+</head>
+<body>
+
+<!-- 19-Inch Riveted Steel Studio Rack Rails -->
+<div class="rack-rail rack-rail-left" aria-hidden="true"></div>
+<div class="rack-rail rack-rail-right" aria-hidden="true"></div>
+
+<div class="rack-cabinet">
+
+  <!-- ======================================================================
+       UNIT 01 — GENJAM MASTER ROUTER // POWER & METER BRIDGE (STICKY TOP)
+       ====================================================================== -->
+  <div class="master-sticky-wrap">
+    <header id="unitMaster" class="rack-unit unit-master" aria-label="GenJam Master Router and Meter Bridge">
+      <span class="rack-screw tl" aria-hidden="true"></span>
+      <span class="rack-screw tr" aria-hidden="true"></span>
+      <span class="rack-screw bl" aria-hidden="true"></span>
+      <span class="rack-screw br" aria-hidden="true"></span>
+
+      <div class="master-body">
+        <div class="master-top-row">
+          <!-- Brand Nameplate + Mustang Badge -->
+          <div class="master-brand-col">
+            <span class="brass-plate" title="GENJAM // Native WASAPI + Jam-Ear DSP + CUDA Magenta RT3">
+              <span class="brass-rivet" aria-hidden="true"></span>
+              <span>GENJAM</span>
+              <span class="brass-rivet" aria-hidden="true"></span>
+            </span>
+            <span id="mustangHeaderBadge" class="mustang-badge" title="Fender Mustang LT USB Audio detected">MUSTANG LT</span>
+          </div>
+
+          <!-- 3-Way Illuminated Hardware Mode Latch Switch -->
+          <div class="master-mode-col">
+            <div id="modeLatchBank" class="mode-latch-bank" role="group" aria-label="GenJam Operating Mode">
+              <button type="button" class="mode-latch-btn" data-mode="visualizer" title="Visualizer Only — 0% GPU inference (Shortcut: Alt+1)">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span>VISUALIZER</span>
+              </button>
+              <button type="button" class="mode-latch-btn active" data-mode="both" title="Full Rig — Visualizer + Magenta RT3 Band (Shortcut: Alt+2)">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span>BOTH (FULL RIG)</span>
+              </button>
+              <button type="button" class="mode-latch-btn" data-mode="magenta" title="Magenta Only — Pause DSP visualizer to save CPU (Shortcut: Alt+3)">
+                <span class="jewel-led" aria-hidden="true"></span>
+                <span>MAGENTA</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- GPU Telemetry VFD + Transport Plungers + Connection Jewel -->
+          <div class="master-right-col">
+            <div class="vfd-well telemetry-vfd mono" aria-label="GPU and audio telemetry">
+              <div class="tele-item" id="teleFrameWrap" title="Frame inference latency">
+                <span class="tele-label">FRM</span>
+                <span class="tele-val" id="teleAvgMs">--.- ms</span>
+                <span class="tele-sub" id="teleBreakdown">(--/--/--)</span>
+              </div>
+              <span class="tele-sep" aria-hidden="true"></span>
+              <div class="tele-item" title="Real-Time Factor (must stay below 1.00x)">
+                <span class="tele-label">RTF</span>
+                <span class="pill pill-muted mono" id="teleRtf">--</span>
+              </div>
+              <span class="tele-sep" aria-hidden="true"></span>
+              <div class="tele-item" id="teleVramWrap" title="CUDA GPU VRAM usage">
+                <span class="tele-label">VRAM</span>
+                <span class="tele-val" id="teleVram">-- / -- GB</span>
+              </div>
+              <span class="tele-sep" aria-hidden="true"></span>
+              <div class="tele-item" id="teleRingWrap" title="WASAPI ring underruns / capture overruns">
+                <span class="tele-label">XRUN</span>
+                <span class="pill pill-muted mono" id="teleXrun">U:0 O:0</span>
+              </div>
+            </div>
+
+            <span id="headerReloadBadge" class="reload-badge"><span class="spinner"></span>RELOADING</span>
+
+            <button id="btnListen" type="button" class="hw-btn hw-btn-green" title="Toggle listening to live guitar input vs free-running backing band (Shortcut: L)">
+              <span id="listenLed" class="jewel-led on-green" aria-hidden="true"></span>
+              <span id="btnListenText">LISTEN: ON</span>
+              <span class="kbd-hint">L</span>
+            </button>
+
+            <button id="btnReset" type="button" class="hw-btn hw-btn-plunger" title="Clear MRT3 musical history and start a fresh groove (Shortcut: R)">
+              <span>RESET GROOVE</span>
+              <span class="kbd-hint">R</span>
+            </button>
+
+            <div id="connPill" class="conn-pill disconnected" title="Backend API connection status">
+              <span class="jewel-led" aria-hidden="true"></span>
+              <span id="connText">CONNECTING...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Smoked-Glass Bridge VU Meters -->
+        <div class="meters-row">
+          <div class="vu-bridge-unit">
+            <div class="meter-head">
+              <div class="meter-title-group">
+                <span class="meter-title">GUITAR IN</span>
+                <span id="inDbVal" class="meter-db mono">-∞ dB</span>
+                <span id="inRmsVal" class="meter-sub mono">RMS -∞</span>
+              </div>
+              <span id="inStatusPill" class="pill pill-muted">NO SIGNAL</span>
+            </div>
+            <div class="vu-track" aria-label="Guitar input level meter">
+              <div id="inVuMask" class="vu-mask"></div>
+              <div class="vu-segments"></div>
+              <div id="inVuPeak" class="vu-peak-wrap"></div>
+            </div>
+            <div class="vu-scale mono">
+              <span>-60</span><span>-48</span><span>-36</span><span>-24</span><span>-12</span><span>-6</span><span>0 dB</span>
+            </div>
+          </div>
+
+          <div class="vu-bridge-unit">
+            <div class="meter-head">
+              <div class="meter-title-group">
+                <span class="meter-title">BAND OUT</span>
+                <span id="outDbVal" class="meter-db mono">-∞ dB</span>
+                <span id="outPeakVal" class="meter-sub mono">PK -∞</span>
+              </div>
+              <span id="outStatusPill" class="pill pill-amber">BUFFERING</span>
+            </div>
+            <div class="vu-track" aria-label="Backing band output level meter">
+              <div id="outVuMask" class="vu-mask"></div>
+              <div class="vu-segments"></div>
+              <div id="outVuPeak" class="vu-peak-wrap"></div>
+            </div>
+            <div class="vu-scale mono">
+              <span>-60</span><span>-48</span><span>-36</span><span>-24</span><span>-12</span><span>-6</span><span>0 dB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Backend Error Alert Banner -->
+    <div id="errorBanner" class="error-banner" role="alert">
+      <span id="errorBannerText"></span>
+      <button id="btnDismissError" type="button" class="hw-btn hw-btn-sm hw-btn-red">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN RACK STACK (UNITS 02, 03, 04, 05)
+       ====================================================================== -->
+  <main class="rack-stack">
+
+    <!-- ====================================================================
+         UNIT 02 — JAM-EAR MK-II // CRT SIGNAL ANALYZER & VISUALIZER
+         ==================================================================== -->
+    <section id="unitScope" class="rack-unit unit-scope" aria-label="Jam-Ear MK-II CRT Signal Analyzer and Visualizer">
+      <span class="rack-screw tl" aria-hidden="true"></span>
+      <span class="rack-screw tr" aria-hidden="true"></span>
+      <span class="rack-screw bl" aria-hidden="true"></span>
+      <span class="rack-screw br" aria-hidden="true"></span>
+
+      <div class="unit-header">
+        <div class="unit-id-group">
+          <span class="unit-tag">UNIT 02</span>
+          <span class="unit-title">JAM-EAR MK-II</span>
+          <span class="unit-subtitle">// CRT SIGNAL ANALYZER &amp; VISUALIZER</span>
+        </div>
+
+        <div class="unit-header-controls" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <!-- Front-Panel 1/4-inch Signal Tap Patch Strip + Braided Cloth SVG Cable -->
+          <div id="tapStripWrap" class="tap-strip-wrap" role="group" aria-label="Visualizer signal tap source">
+            <span class="tap-strip-label">SIGNAL TAP:</span>
+            <span id="tapCableGrommet" class="tap-grommet" aria-hidden="true"></span>
+            <div class="tap-jacks">
+              <button id="tapJackInput" type="button" class="jack-btn active" data-tap="input" title="Tap raw Guitar / Mustang LT capture signal">
+                <span class="jack-socket" aria-hidden="true"></span>
+                <span>GUITAR IN</span>
+              </button>
+              <button id="tapJackBand" type="button" class="jack-btn" data-tap="band" title="Tap Magenta RT3 generated backing band">
+                <span class="jack-socket" aria-hidden="true"></span>
+                <span>BAND OUT</span>
+              </button>
+              <button id="tapJackMix" type="button" class="jack-btn" data-tap="mix" title="Tap blended Guitar + Band master mix">
+                <span class="jack-socket" aria-hidden="true"></span>
+                <span>MASTER MIX</span>
+              </button>
+            </div>
+            <!-- Braided Cloth SVG Patch Cord Overlay -->
+            <svg id="tapCableSvg" class="tap-cable-svg" aria-hidden="true">
+              <path id="tapCableShadow" fill="none" stroke="rgba(0,0,0,0.72)" stroke-width="6.5" stroke-linecap="round" transform="translate(0, 3)"></path>
+              <path id="tapCableSheath" fill="none" stroke="#3b2414" stroke-width="4.8" stroke-linecap="round"></path>
+              <path id="tapCableBraid" fill="none" stroke="#d98a36" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"></path>
+              <circle id="tapCablePlug" cx="-10" cy="-10" r="3.4" fill="#d98a36" stroke="#1b1208" stroke-width="1.2"></circle>
+            </svg>
+          </div>
+
+          <!-- 3 Chunky Bakelite Mode Pushbuttons -->
+          <div id="vizModeBank" class="bakelite-bank" role="group" aria-label="Visualizer mode">
+            <button type="button" class="bakelite-btn active" data-viz="scope" title="Phosphor CRT Oscilloscope (Cycle: Tab)">
+              <span class="jewel-led" aria-hidden="true"></span>
+              <span>CRT SCOPE</span>
+            </button>
+            <button type="button" class="bakelite-btn" data-viz="cascade" title="Harmonic ASCII Cascade (Cycle: Tab)">
+              <span class="jewel-led" aria-hidden="true"></span>
+              <span>ASCII CASCADE</span>
+            </button>
+            <button type="button" class="bakelite-btn" data-viz="bitbend" title="Audio-Reactive Bitbend Deck (Cycle: Tab)">
+              <span class="jewel-led" aria-hidden="true"></span>
+              <span>BITBEND DECK</span>
+            </button>
+            <span class="kbd-hint" title="Cycle Visualizer Views">TAB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standby Plate (shown in MAGENTA-ONLY mode) -->
+      <div class="unit-standby-plate">
+        <div class="standby-info">
+          <span class="jewel-led" aria-hidden="true"></span>
+          <span class="standby-label">ANALYZER STANDBY — DSP &amp; CRT RENDERING PAUSED</span>
+          <span class="standby-sub">Zero visualizer CPU/GPU polling while in Magenta-Only mode</span>
+        </div>
+        <div class="standby-actions">
+          <button id="btnEngageViz" type="button" class="hw-btn hw-btn-green">ENGAGE VISUALIZER</button>
+        </div>
+      </div>
+
+      <!-- Active CRT Analyzer Body -->
+      <div class="unit-active-body scope-body">
+        <!-- CRT Controls Toolbar -->
+        <div class="scope-toolbar">
+          <div class="scope-toolbar-left">
+            <label class="flip-toggle" title="Automatically scale oscilloscope and spectrum gain to input dynamics">
+              <input id="chkAutoScale" type="checkbox" checked>
+              <span>AUTO-SCALE</span>
+            </label>
+            <button id="btnFreezeViz" type="button" class="hw-btn hw-btn-sm" title="Freeze / Unfreeze CRT display (Shortcut: Space)">
+              <span id="freezeLed" class="jewel-led" aria-hidden="true"></span>
+              <span>FREEZE</span>
+              <span class="kbd-hint">SPACE</span>
+            </button>
+            <button id="btnResetViz" type="button" class="hw-btn hw-btn-sm" title="Clear phosphor trails and reset visualizer buffers">CLEAR CRT</button>
+          </div>
+
+          <div class="scope-toolbar-right">
+            <button id="btnFullscreenViz" type="button" class="hw-btn hw-btn-sm hw-btn-amber" title="Expand CRT to Fullscreen Performance Stage (Shortcut: F)">
+              <span>FULLSCREEN</span>
+              <span class="kbd-hint">F</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bitbend Deck Specific Controls (Visible in BITBEND DECK mode) -->
+        <div id="bitbendDeckBar" class="bitbend-deck-bar" aria-label="Bitbend Deck Controls">
+          <div class="bitbend-group">
+            <input id="bitbendFileInput" type="file" accept="image/*,video/*" style="display:none;">
+            <button id="btnUploadMedia" type="button" class="hw-btn hw-btn-sm hw-btn-cyan">UPLOAD MEDIA...</button>
+            <button id="btnClearMedia" type="button" class="hw-btn hw-btn-sm" style="display:none;">CLEAR MEDIA</button>
+
+            <div id="bitbendModeGroup" class="seg-group" role="group" aria-label="Bitbend glitch algorithm">
+              <button type="button" class="seg-btn active" data-bbmode="harmonic">HARMONIC BITS</button>
+              <button type="button" class="seg-btn" data-bbmode="bitplane">BITPLANE</button>
+              <button type="button" class="seg-btn" data-bbmode="dqt">CODEC DQT</button>
+            </div>
+          </div>
+
+          <div class="bitbend-group">
+            <div class="bitbend-knob-wrap">
+              <span class="field-label">WARP</span>
+              <div id="knobBitbendWarp"></div>
+              <span id="valBitbendWarp" class="knob-vfd cyan">1.00x</span>
+            </div>
+
+            <label class="flip-toggle" title="Stretch/crop media to fill the entire CRT viewport">
+              <input id="chkBitbendFill" type="checkbox">
+              <span>FILL</span>
+            </label>
+
+            <span id="bitbendStatusVfd" class="bitbend-status-vfd">STUDIO PRISM · DROP IMG/VID</span>
+          </div>
+        </div>
+
+        <!-- Recessed Curved Glass CRT Stage -->
+        <div id="crtStage" class="crt-stage">
+          <div id="crtViewport" class="crt-viewport" aria-label="Audio Visualizer CRT Display">
+            <div id="vizHostScope" class="crt-view active"></div>
+            <div id="vizHostCascade" class="crt-view"></div>
+            <div id="vizHostBitbend" class="crt-view"></div>
+
+            <div id="crtFreezeTag" class="crt-freeze-tag">
+              <span class="jewel-led on-amber" aria-hidden="true"></span>
+              <span>FREEZE LOCKED [SPACE]</span>
+            </div>
+
+            <div id="crtDropOverlay" class="crt-drop-overlay">
+              <span>DROP IMAGE OR VIDEO ONTO CRT</span>
+              <span style="font-size:10px;color:var(--text-bone);">LOADS DIRECTLY INTO BITBEND DECK</span>
+            </div>
+
+            <!-- Floating Fullscreen Performance Stage HUD (toggled via H) -->
+            <div id="fsHud" class="fs-hud" aria-label="Fullscreen Stage HUD">
+              <div class="fs-hud-group">
+                <div id="fsVizModeGroup" class="seg-group">
+                  <button type="button" class="seg-btn active" data-viz="scope">SCOPE</button>
+                  <button type="button" class="seg-btn" data-viz="cascade">ASCII</button>
+                  <button type="button" class="seg-btn" data-viz="bitbend">BITBEND</button>
+                </div>
+                <div id="fsTapGroup" class="seg-group">
+                  <button type="button" class="seg-btn active" data-tap="input">IN</button>
+                  <button type="button" class="seg-btn" data-tap="band">BAND</button>
+                  <button type="button" class="seg-btn" data-tap="mix">MIX</button>
+                </div>
+                <button id="fsBtnFreeze" type="button" class="hw-btn hw-btn-sm">FREEZE</button>
+              </div>
+
+              <div class="fs-hud-metrics">
+                <span id="fsMetricDb">-∞ dB</span>
+                <span style="display:inline-flex;align-items:center;gap:5px;">
+                  <span id="fsBeatLed" class="beat-jewel" aria-hidden="true"></span>
+                  <span id="fsMetricBpm">--- BPM</span>
+                </span>
+                <span id="fsMetricChord">CHORD ---</span>
+                <span id="fsMetricKey">KEY ---</span>
+                <span id="fsMetricPitch">--- Hz</span>
+              </div>
+
+              <div class="fs-hud-group">
+                <button id="fsBtnHideHud" type="button" class="hw-btn hw-btn-sm" title="Hide HUD (Shortcut: H)">HUD <span class="kbd-hint">H</span></button>
+                <button id="fsBtnExit" type="button" class="hw-btn hw-btn-sm hw-btn-red" title="Exit Fullscreen (Shortcut: Esc / F)">EXIT <span class="kbd-hint">ESC</span></button>
+              </div>
+            </div>
+
+            <button id="fsHudRestoreHint" type="button" class="fs-hud-restore-hint">PRESS H FOR HUD</button>
+          </div>
+        </div>
+
+        <!-- Stenciled Warm-Amber VFD Musical Readout Strip -->
+        <div class="vfd-well vfd-music-strip" aria-label="Real-time musical DSP analysis readout">
+          <div class="vfd-cell">
+            <span class="vfd-cell-label">LEVEL dB</span>
+            <span id="vfdDb" class="vfd-cell-val">-∞ dB</span>
+          </div>
+
+          <div class="vfd-cell">
+            <span class="vfd-cell-label">BPM / BEAT</span>
+            <span class="vfd-cell-val">
+              <span id="vfdBeatLed" class="beat-jewel" aria-hidden="true"></span>
+              <span id="vfdBpm">---</span>
+            </span>
+          </div>
+
+          <div class="vfd-cell">
+            <span class="vfd-cell-label">CHORD</span>
+            <span id="vfdChord" class="vfd-cell-val green">---</span>
+          </div>
+
+          <div class="vfd-cell">
+            <span class="vfd-cell-label">KEY (SCORE)</span>
+            <span id="vfdKey" class="vfd-cell-val cyan">---</span>
+          </div>
+
+          <div class="vfd-cell">
+            <span class="vfd-cell-label">PITCH Hz</span>
+            <span id="vfdPitch" class="vfd-cell-val">--- Hz</span>
+          </div>
+
+          <!-- Mini Phosphor Indicators: BRIGHT, GRIT, POLY, MOOD -->
+          <div class="vfd-bars-group">
+            <div class="vfd-mini-meter">
+              <div class="vfd-mini-head">
+                <span>BRIGHT</span>
+                <span id="valBright" class="mono">0%</span>
+              </div>
+              <div class="vfd-mini-track">
+                <div id="barBright" class="vfd-mini-fill cyan"></div>
+              </div>
+            </div>
+
+            <div class="vfd-mini-meter">
+              <div class="vfd-mini-head">
+                <span>GRIT</span>
+                <span id="valGrit" class="mono">0%</span>
+              </div>
+              <div class="vfd-mini-track">
+                <div id="barGrit" class="vfd-mini-fill red"></div>
+              </div>
+            </div>
+
+            <div class="vfd-mini-meter">
+              <div class="vfd-mini-head">
+                <span>POLY</span>
+                <span id="valPoly" class="mono">0%</span>
+              </div>
+              <div class="vfd-mini-track">
+                <div id="barPoly" class="vfd-mini-fill green"></div>
+              </div>
+            </div>
+
+            <div class="vfd-mini-meter">
+              <div class="vfd-mini-head">
+                <span>MOOD</span>
+                <span id="valMood" class="mono">NEUT</span>
+              </div>
+              <div class="vfd-mini-track">
+                <div class="vfd-mood-center" aria-hidden="true"></div>
+                <div id="barMood" class="vfd-mood-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MIDDLE RACK TIER: UNIT 03 (MAGENTA RT-3) + UNIT 04 (RUST-LINE MIXER)
+         ==================================================================== -->
+    <div id="midRackGrid" class="mid-rack-grid">
+
+      <!-- UNIT 03 — MAGENTA RT-3 // NEURAL ACCOMPANIMENT ENGINE -->
+      <section id="unitMagenta" class="rack-unit unit-magenta" aria-label="Magenta RT-3 Neural Accompaniment Engine">
+        <span class="rack-screw tl" aria-hidden="true"></span>
+        <span class="rack-screw tr" aria-hidden="true"></span>
+        <span class="rack-screw bl" aria-hidden="true"></span>
+        <span class="rack-screw br" aria-hidden="true"></span>
+
+        <div class="unit-header">
+          <div class="unit-id-group">
+            <span class="unit-tag">UNIT 03</span>
+            <span class="unit-title">MAGENTA RT-3</span>
+            <span class="unit-subtitle">// NEURAL ACCOMPANIMENT ENGINE</span>
+          </div>
+          <div class="unit-header-controls" style="display:flex;align-items:center;gap:6px;">
+            <span id="activePresetLabel" class="pill pill-muted mono">PRESET: CUSTOM</span>
+          </div>
+          <div id="neuralFilament" class="neural-filament" aria-hidden="true">
+            <span id="neuralFilamentCore" class="neural-filament-core"></span>
+          </div>
+        </div>
+
+        <!-- Standby Plate (shown in VISUALIZER-ONLY mode) -->
+        <div class="unit-standby-plate">
+          <div class="standby-info">
+            <span class="jewel-led" aria-hidden="true"></span>
+            <div>
+              <div class="standby-label">MAGENTA RT-3 STANDBY — 0% GPU INFERENCE</div>
+              <div id="magentaStandbyVram" class="standby-sub mono">GPU status: checking VRAM...</div>
+            </div>
+          </div>
+          <div class="standby-actions">
+            <button id="btnEjectVramStandby" type="button" class="hw-btn hw-btn-sm hw-btn-red" title="Unload GGUF model and free CUDA GPU VRAM">EJECT GPU VRAM</button>
+            <button id="btnPowerOnMagenta" type="button" class="hw-btn hw-btn-amber">POWER ON MAGENTA</button>
+          </div>
+        </div>
+
+        <!-- Active Magenta RT-3 Faceplate -->
+        <div class="unit-active-body magenta-body">
+
+          <!-- Non-Blocking CUDA Boot / Graph Warmup Banner -->
+          <div id="bootBanner" class="boot-banner" role="status" aria-live="polite">
+            <div class="boot-banner-left">
+              <span class="spinner" aria-hidden="true"></span>
+              <div>
+                <div class="boot-title">BOOTING MAGENTA RT-3 CUDA ENGINE</div>
+                <div id="bootBannerSub" class="boot-sub">Loading GGUF weights &amp; warming CUDA compute graphs — Visualizer stays live!</div>
+              </div>
+            </div>
+            <span class="pill pill-amber mono">WARMING UP</span>
+          </div>
+
+          <!-- Quick Preset Memory Bank (1..0) -->
+          <div class="sub-bay">
+            <div class="sub-bay-head">
+              <span class="bay-title"><span class="bay-accent"></span>QUICK PRESET MEMORY BANK <span class="kbd-hint">1–0</span></span>
+            </div>
+            <div id="presetGrid" class="preset-grid"></div>
+          </div>
+
+          <!-- Instrument Role Matrix -->
+          <div class="sub-bay">
+            <div class="sub-bay-head">
+              <span class="bay-title"><span class="bay-accent green"></span>INSTRUMENT ROLE MATRIX</span>
+              <span id="roleActivePill" class="pill pill-amber mono">bass+drums</span>
+            </div>
+            <div class="role-grid">
+              <button id="roleBass" type="button" class="role-pad" data-stem="bass">
+                <span class="role-led"></span>
+                <span class="role-label">BASS</span>
+              </button>
+              <button id="roleDrums" type="button" class="role-pad" data-stem="drums">
+                <span class="role-led"></span>
+                <span class="role-label">DRUMS</span>
+              </button>
+              <button id="roleOther" type="button" class="role-pad" data-stem="other">
+                <span class="role-led"></span>
+                <span class="role-label">KEYS / OTHER</span>
+              </button>
+              <button id="roleMasked" type="button" class="role-pad" data-stem="masked">
+                <span class="role-led"></span>
+                <span class="role-label">AUTO (MASKED)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Style Tape & Conditioning Bay -->
+          <div class="sub-bay">
+            <div class="sub-bay-head">
+              <span class="bay-title"><span class="bay-accent cyan"></span>STYLE TAPE &amp; CONDITIONING BAY</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="encodeFeedbackPill" class="pill pill-cyan mono" style="display:none;"></span>
+                <span id="styleSourcePill" class="pill pill-muted mono">TEXT</span>
+              </div>
+            </div>
+
+            <form id="styleForm" class="style-prompt-row" autocomplete="off">
+              <input id="styleText" type="text" class="vfd-input" placeholder="Describe groove/style (e.g. warm lofi boom bap drums and Rhodes)..." aria-label="Style text prompt">
+              <button id="btnApplyStyle" type="submit" class="hw-btn hw-btn-amber">APPLY</button>
+              <button id="btnClearStyle" type="button" class="hw-btn">CLEAR</button>
+            </form>
+
+            <div class="style-meta-row">
+              <label class="flip-toggle" title="Use MusicCoCa text-to-audio style mapper for richer text grooves">
+                <input id="chkUseMapper" type="checkbox" checked>
+                <span>TEXT MAPPER</span>
+              </label>
+              <span id="styleDirtyHint" class="dirty-dot">PRESS ENTER OR APPLY</span>
+            </div>
+
+            <!-- Audio Style Reference (.wav) Tape Slot -->
+            <div id="wavDropzone" class="wav-tape-slot">
+              <div class="wav-drop-info">
+                <span id="wavBadge" class="pill pill-muted">WAV TAPE</span>
+                <span id="wavStatusText">Drop a <span class="mono">.wav</span> style reference here or browse</span>
+              </div>
+              <div class="wav-drop-actions">
+                <input id="wavFileInput" type="file" accept=".wav,audio/wav" style="display:none;">
+                <button id="btnBrowseWav" type="button" class="hw-btn hw-btn-sm hw-btn-cyan">BROWSE .WAV</button>
+                <button id="btnClearWav" type="button" class="hw-btn hw-btn-sm" style="display:none;" title="Clear audio style reference">CLEAR</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Tactile Skeuomorphic Rotary Knobs -->
+          <div class="sub-bay">
+            <div class="sub-bay-head">
+              <span class="bay-title"><span class="bay-accent copper"></span>GUIDANCE &amp; CONDITIONING KNOBS</span>
+            </div>
+
+            <div class="knob-grid" title="Drag vertical · Shift = fine · Dbl-click reset">
+              <div class="knob-cell" title="Prompt weight (-1..4) · Drag vertical · Shift = fine · Dbl-click reset">
+                <span class="knob-label">STYLE GUIDANCE</span>
+                <div id="knobGuidance"></div>
+                <span id="valGuidance" class="knob-vfd">1.4</span>
+              </div>
+
+              <div class="knob-cell" title="Track guitar (0..2) · Drag vertical · Shift = fine · Dbl-click reset">
+                <span class="knob-label">GUITAR FOLLOW</span>
+                <div id="knobAudioGuidance"></div>
+                <span id="valAudioGuidance" class="knob-vfd green">0.6</span>
+              </div>
+
+              <div class="knob-cell" title="Stem lock (-1..4) · Drag vertical · Shift = fine · Dbl-click reset">
+                <span class="knob-label">ROLE LOCK</span>
+                <div id="knobRoleGuidance"></div>
+                <span id="valRoleGuidance" class="knob-vfd">3.6</span>
+              </div>
+
+              <div class="knob-cell" title="RVQ levels (0..12) · Drag vertical · Shift = fine · Dbl-click reset">
+                <span class="knob-label">STYLE DETAIL</span>
+                <div id="knobRvq"></div>
+                <span id="valRvq" class="knob-vfd cyan">6 / 12</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- UNIT 04 — RUST-LINE 3CH // MIXER & REEL-TO-REEL DECK -->
+      <section id="unitMixer" class="rack-unit unit-mixer" aria-label="Rust-Line 3-Channel Mixer and Reel-to-Reel Deck">
+        <span class="rack-screw tl" aria-hidden="true"></span>
+        <span class="rack-screw tr" aria-hidden="true"></span>
+        <span class="rack-screw bl" aria-hidden="true"></span>
+        <span class="rack-screw br" aria-hidden="true"></span>
+
+        <div class="unit-header">
+          <div class="unit-id-group">
+            <span class="unit-tag">UNIT 04</span>
+            <span class="unit-title">RUST-LINE 3CH</span>
+            <span class="unit-subtitle">// MIXER &amp; REEL-TO-REEL</span>
+          </div>
+        </div>
+
+        <div class="mixer-body">
+          <!-- CH 1: GUITAR IN -->
+          <div class="mixer-strip">
+            <div class="mixer-strip-head">
+              <label class="mixer-strip-label" for="slInputGain">CH 1 · GUITAR IN</label>
+              <span id="valInputGain" class="mixer-strip-val">1.0x (+0.0 dB)</span>
+            </div>
+            <input id="slInputGain" class="hw-fader fader-amber" type="range" min="0.0" max="8.0" step="0.1" value="1.0" data-default="1.0">
+            <div class="fader-ticks">
+              <span>0x</span><span>1x</span><span>2x</span><span>3x</span><span>4x</span><span>5x</span><span>6x</span><span>7x</span><span>8x</span>
+            </div>
+            <div class="mixer-quick-row">
+              <div class="btn-group">
+                <button type="button" class="hw-btn hw-btn-sm quick-gain" data-gain="1.0">1x</button>
+                <button type="button" class="hw-btn hw-btn-sm quick-gain" data-gain="3.0">3x MUSTANG</button>
+                <button type="button" class="hw-btn hw-btn-sm quick-gain" data-gain="5.0">5x</button>
+              </div>
+              <div class="seg-group" id="inputChannelGroup" role="group" aria-label="Input channel routing">
+                <button type="button" class="seg-btn" data-ch="stereo" title="Stereo L+R">ST</button>
+                <button type="button" class="seg-btn" data-ch="left" title="Left Channel Mono">L</button>
+                <button type="button" class="seg-btn" data-ch="right" title="Right Channel Mono">R</button>
+                <button type="button" class="seg-btn" data-ch="mix" title="Mono Sum (L+R)/2">MIX</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CH 2: BAND WET -->
+          <div class="mixer-strip mixer-band-strip">
+            <div class="mixer-strip-head">
+              <label class="mixer-strip-label" for="slWetGain">CH 2 · BAND WET</label>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="valWetGain" class="mixer-strip-val green">1.40x</span>
+                <button id="btnMuteWet" type="button" class="hw-btn hw-btn-sm" title="Mute/Unmute Backing Band (Shortcut: M)">
+                  <span id="btnMuteWetText">MUTE</span>
+                  <span class="kbd-hint">M</span>
+                </button>
+              </div>
+            </div>
+            <input id="slWetGain" class="hw-fader fader-green" type="range" min="0.0" max="3.0" step="0.05" value="1.4" data-default="1.4">
+            <div class="fader-ticks">
+              <span>0.0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span><span>3.0x</span>
+            </div>
+          </div>
+
+          <!-- CH 3: DRY MON -->
+          <div class="mixer-strip" title="Keep at 0.00x for Mustang amp monitoring · Double-click fader to reset">
+            <div class="mixer-strip-head">
+              <label class="mixer-strip-label" for="slDryGain">CH 3 · DRY MON</label>
+              <span id="valDryGain" class="mixer-strip-val cyan">0.00x</span>
+            </div>
+            <input id="slDryGain" class="hw-fader fader-cyan" type="range" min="0.0" max="2.0" step="0.05" value="0.0" data-default="0.0" title="0.00x recommended for Mustang amp monitoring · Double-click to reset">
+            <div class="fader-ticks">
+              <span>0.0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0x</span>
+            </div>
+          </div>
+
+          <!-- DUAL REEL-TO-REEL TAPE RECORDER BAY -->
+          <div id="reelDeck" class="reel-deck">
+            <div class="reel-head">
+              <span class="bay-title"><span class="bay-accent red"></span>REEL-TO-REEL TAPE DECK</span>
+              <button id="btnRecBoth" type="button" class="hw-btn hw-btn-sm" title="Start or stop both Band and Full Mix recorders simultaneously">REC BOTH</button>
+            </div>
+
+            <!-- Unified Precision Reel-to-Reel Transport with Continuous Oxide Tape Path -->
+            <div class="reel-transport-visual" aria-hidden="true">
+              <svg class="tape-deck-svg" viewBox="0 0 280 54" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="reelFlangeGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4e453c"/>
+                    <stop offset="50%" stop-color="#28231e"/>
+                    <stop offset="100%" stop-color="#171411"/>
+                  </linearGradient>
+                  <linearGradient id="tapeHeadGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7c756c"/>
+                    <stop offset="48%" stop-color="#3c3732"/>
+                    <stop offset="100%" stop-color="#1c1916"/>
+                  </linearGradient>
+                  <radialGradient id="brassRollerGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#edd08f"/>
+                    <stop offset="60%" stop-color="#9e7535"/>
+                    <stop offset="100%" stop-color="#453012"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Continuous Dark-Oxide Magnetic Tape Ribbon (threaded under rollers & across head) -->
+                <g class="tape-ribbon-group">
+                  <path class="tape-ribbon-shadow" d="M 42 38.5 L 74 47.2 Q 77 48 80 46.8 L 111 42.4 Q 140 38.8 169 42.4 L 200 46.8 Q 203 48 206 47.2 L 238 37.5" fill="none" stroke="rgba(0,0,0,0.8)" stroke-width="3.6" stroke-linecap="round"/>
+                  <path class="tape-ribbon-oxide" d="M 42 38.2 L 74 46.4 Q 77 47.2 80 46.0 L 111 41.6 Q 140 38.0 169 41.6 L 200 46.0 Q 203 47.2 206 46.4 L 238 37.2" fill="none" stroke="#3c2317" stroke-width="2.1" stroke-linecap="round"/>
+                  <path class="tape-ribbon-sheen" d="M 42 37.8 L 74 46.0 Q 77 46.8 80 45.6 L 111 41.2 Q 140 37.6 169 41.2 L 200 45.6 Q 203 46.8 206 46.0 L 238 36.8" fill="none" stroke="rgba(214, 148, 94, 0.36)" stroke-width="0.7" stroke-dasharray="10 6"/>
+                </g>
+
+                <!-- Central Mu-Metal Record/Play Tape Head Assembly -->
+                <g class="tape-head-assembly">
+                  <rect x="122" y="37" width="36" height="12" rx="2" fill="url(#tapeHeadGrad)" stroke="#12100e" stroke-width="1"/>
+                  <path d="M 129 37 Q 140 33.5 151 37 Z" fill="#8b8378" stroke="#181512" stroke-width="0.8"/>
+                  <line x1="137.5" y1="35.6" x2="137.5" y2="41.5" stroke="#0d0b0a" stroke-width="1"/>
+                  <line x1="142.5" y1="35.6" x2="142.5" y2="41.5" stroke="#0d0b0a" stroke-width="1"/>
+                  <circle cx="126.5" cy="43" r="1.4" fill="#181512" stroke="#756b5e" stroke-width="0.5"/>
+                  <circle cx="153.5" cy="43" r="1.4" fill="#181512" stroke="#756b5e" stroke-width="0.5"/>
+                </g>
+
+                <!-- Tension Guide Pins -->
+                <circle cx="110" cy="43.2" r="2.2" fill="#887f74" stroke="#110f0d" stroke-width="0.8"/>
+                <circle cx="170" cy="43.2" r="2.2" fill="#887f74" stroke="#110f0d" stroke-width="0.8"/>
+
+                <!-- Twin Miniature Machined Brass Guide Rollers -->
+                <g class="tape-roller">
+                  <circle cx="77" cy="41.5" r="4.6" fill="url(#brassRollerGrad)" stroke="#16110a" stroke-width="1"/>
+                  <circle cx="77" cy="41.5" r="1.7" fill="#1c1712" stroke="#e4c27d" stroke-width="0.5"/>
+                </g>
+                <g class="tape-roller">
+                  <circle cx="203" cy="41.5" r="4.6" fill="url(#brassRollerGrad)" stroke="#16110a" stroke-width="1"/>
+                  <circle cx="203" cy="41.5" r="1.7" fill="#1c1712" stroke="#e4c27d" stroke-width="0.5"/>
+                </g>
+
+                <!-- Left Supply Reel (spins smoothly around 42, 24) -->
+                <g class="tape-reel-rotor reel-left">
+                  <circle cx="42" cy="24" r="19" fill="url(#reelFlangeGrad)" stroke="#6d5d4e" stroke-width="1.2"/>
+                  <circle cx="42" cy="24" r="15" fill="#16100c" stroke="#4f2f1d" stroke-width="3.2"/>
+                  <circle cx="42" cy="24" r="6.5" fill="#4f463d" stroke="#120f0d" stroke-width="1.1"/>
+                  <path d="M 42 8.5 L 45.2 16 L 38.8 16 Z" fill="#0b0908"/>
+                  <path d="M 55.4 31.8 L 47.5 29.4 L 50.6 24.2 Z" fill="#0b0908"/>
+                  <path d="M 28.6 31.8 L 33.4 24.2 L 36.5 29.4 Z" fill="#0b0908"/>
+                  <circle cx="42" cy="24" r="2.3" fill="#d8b26e" stroke="#2c1d0b" stroke-width="0.7"/>
+                </g>
+
+                <!-- Right Take-Up Reel (spins smoothly around 238, 24) -->
+                <g class="tape-reel-rotor reel-right">
+                  <circle cx="238" cy="24" r="19" fill="url(#reelFlangeGrad)" stroke="#6d5d4e" stroke-width="1.2"/>
+                  <circle cx="238" cy="24" r="14" fill="#16100c" stroke="#5e3720" stroke-width="3.6"/>
+                  <circle cx="238" cy="24" r="6.5" fill="#4f463d" stroke="#120f0d" stroke-width="1.1"/>
+                  <path d="M 238 8.5 L 241.2 16 L 234.8 16 Z" fill="#0b0908"/>
+                  <path d="M 251.4 31.8 L 243.5 29.4 L 246.6 24.2 Z" fill="#0b0908"/>
+                  <path d="M 224.6 31.8 L 229.4 24.2 L 232.5 29.4 Z" fill="#0b0908"/>
+                  <circle cx="238" cy="24" r="2.3" fill="#d8b26e" stroke="#2c1d0b" stroke-width="0.7"/>
+                </g>
+              </svg>
+
+              <div class="reel-tally-center">
+                <span class="tally-lamp">
+                  <span class="jewel-led"></span>
+                  <span id="reelTallyText">TAPE READY</span>
+                </span>
+                <span class="mono" style="font-size:8.5px;color:var(--text-faint);">15 IPS · 48kHz</span>
+              </div>
+            </div>
+
+            <div class="rec-grid">
+              <div id="recWetCard" class="rec-card">
+                <button id="btnRecWet" type="button" class="hw-btn rec-btn">
+                  <span class="rec-dot"></span>
+                  <span id="btnRecWetLabel">REC BAND (WET)</span>
+                </button>
+                <div class="rec-meta">
+                  <span class="tele-label">TIME</span>
+                  <span id="recWetTime" class="rec-timer mono">00:00</span>
+                </div>
+                <div id="recWetFile" class="rec-file mono" title="">Ready</div>
+              </div>
+
+              <div id="recMixCard" class="rec-card">
+                <button id="btnRecMix" type="button" class="hw-btn rec-btn">
+                  <span class="rec-dot"></span>
+                  <span id="btnRecMixLabel">REC FULL MIX</span>
+                </button>
+                <div class="rec-meta">
+                  <span class="tele-label">TIME</span>
+                  <span id="recMixTime" class="rec-timer mono">00:00</span>
+                </div>
+                <div id="recMixFile" class="rec-file mono" title="">Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         UNIT 05 — STUDIO PATCHBAY // REAR ROUTING, I/O & CUDA CORE
+         ==================================================================== -->
+    <section id="unitPatchbay" class="rack-unit unit-patchbay" aria-label="Studio Patchbay Rear Routing, Audio IO, Sampling and CUDA Core">
+      <span class="rack-screw tl" aria-hidden="true"></span>
+      <span class="rack-screw tr" aria-hidden="true"></span>
+      <span class="rack-screw bl" aria-hidden="true"></span>
+      <span class="rack-screw br" aria-hidden="true"></span>
+
+      <button id="btnToggleRack" type="button" class="patchbay-toggle-bar" aria-expanded="false">
+        <span class="unit-id-group">
+          <span class="unit-tag">UNIT 05</span>
+          <span class="unit-title">STUDIO PATCHBAY</span>
+          <span class="unit-subtitle">// REAR ROUTING, I/O &amp; CUDA CORE</span>
+        </span>
+        <span id="rackSummary" class="rack-summary mono">In: -- · Out: -- · Buf: -- · Model: --</span>
+        <span id="rackChevron" class="rack-chevron mono">▶ EXPAND</span>
+      </button>
+
+      <div id="rackBody" class="patchbay-drawer collapsed">
+
+        <!-- Animated Braided SVG Signal-Flow Patchbay Diagram -->
+        <div class="patchbay-diagram-well" aria-label="Hardware Signal Flow Patchbay">
+          <svg id="patchbaySvg" class="patchbay-svg" viewBox="0 0 920 116" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="pbBoxMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c2723"/>
+                <stop offset="100%" stop-color="#171412"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Patch Cables (Background Layer) -->
+            <!-- 1. MUSTANG IN -> PREAMP -->
+            <path id="pbInToPreBase" d="M 164 58 C 194 58, 198 58, 226 58" fill="none" stroke="#e89d3c" stroke-width="5" stroke-linecap="round"/>
+            <path id="pbInToPreFlow" d="M 164 58 C 194 58, 198 58, 226 58" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" class="pb-cable-active"/>
+
+            <!-- 2. PREAMP -> JAM-EAR DSP (Upper branch) -->
+            <path id="pbPreToDspBase" d="M 374 44 C 425 44, 430 28, 486 28" fill="none" stroke="#45db84" stroke-width="5" stroke-linecap="round"/>
+            <path id="pbPreToDspFlow" d="M 374 44 C 425 44, 430 28, 486 28" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" class="pb-cable-active"/>
+
+            <!-- 3. PREAMP -> MAGENTA CUDA (Lower branch) -->
+            <path id="pbPreToMagBase" d="M 374 72 C 425 72, 430 88, 486 88" fill="none" stroke="#e87a3d" stroke-width="5" stroke-linecap="round"/>
+            <path id="pbPreToMagFlow" d="M 374 72 C 425 72, 430 88, 486 88" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" class="pb-cable-active"/>
+
+            <!-- 4. MAGENTA CUDA -> JAM-EAR DSP (Vertical tap jumper) -->
+            <path id="pbMagToDspBase" d="M 578 66 C 578 58, 578 56, 578 49" fill="none" stroke="#55cef2" stroke-width="4.5" stroke-linecap="round"/>
+            <path id="pbMagToDspFlow" d="M 578 66 C 578 58, 578 56, 578 49" fill="none" stroke="#fff3d6" stroke-width="1.8" stroke-linecap="round" class="pb-cable-active"/>
+
+            <!-- 5. MAGENTA CUDA -> WASAPI OUT -->
+            <path id="pbMagToOutBase" d="M 670 88 C 712 88, 718 68, 756 68" fill="none" stroke="#f29d2c" stroke-width="5" stroke-linecap="round"/>
+            <path id="pbMagToOutFlow" d="M 670 88 C 712 88, 718 68, 756 68" fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" class="pb-cable-active"/>
+
+            <!-- 6. PREAMP -> WASAPI OUT (Dry Monitor Direct Patch) -->
+            <path id="pbDryToOutBase" d="M 300 84 C 300 112, 730 112, 756 48" fill="none" stroke="#55cef2" stroke-width="3.5" stroke-linecap="round" opacity="0.22"/>
+            <path id="pbDryToOutFlow" d="M 300 84 C 300 112, 730 112, 756 48" fill="none" stroke="#fff3d6" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+
+            <!-- Hardware Module Nodes -->
+            <!-- NODE 1: MUSTANG LT / WASAPI IN -->
+            <g id="pbNodeIn">
+              <rect x="14" y="30" width="150" height="56" rx="4" fill="url(#pbBoxMetal)" stroke="#5c4b3b" stroke-width="1.4"/>
+              <circle cx="164" cy="58" r="5" fill="#12100e" stroke="#d8b26e" stroke-width="1.8"/>
+              <text x="26" y="51" fill="#ede5d8" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">MUSTANG LT / IN</text>
+              <text x="26" y="70" fill="#ffc25c" font-family="Cascadia Mono, Consolas, monospace" font-size="9.5" font-weight="700">WASAPI CAPTURE</text>
+            </g>
+
+            <!-- NODE 2: INPUT PREAMP -->
+            <g id="pbNodePre">
+              <rect x="226" y="30" width="148" height="56" rx="4" fill="url(#pbBoxMetal)" stroke="#5c4b3b" stroke-width="1.4"/>
+              <circle cx="226" cy="58" r="5" fill="#12100e" stroke="#d8b26e" stroke-width="1.8"/>
+              <circle cx="374" cy="44" r="4.5" fill="#12100e" stroke="#45db84" stroke-width="1.6"/>
+              <circle cx="374" cy="72" r="4.5" fill="#12100e" stroke="#e87a3d" stroke-width="1.6"/>
+              <text x="240" y="51" fill="#ede5d8" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">INPUT PREAMP</text>
+              <text x="240" y="70" fill="#c4b8a5" font-family="Cascadia Mono, Consolas, monospace" font-size="9.5">GAIN + CH ROUTER</text>
+            </g>
+
+            <!-- NODE 3A: JAM-EAR DSP -->
+            <g id="pbNodeDsp">
+              <rect x="486" y="8" width="184" height="41" rx="4" fill="url(#pbBoxMetal)" stroke="#3e5c45" stroke-width="1.4"/>
+              <circle cx="486" cy="28" r="4.5" fill="#12100e" stroke="#45db84" stroke-width="1.6"/>
+              <circle cx="578" cy="49" r="4" fill="#12100e" stroke="#55cef2" stroke-width="1.5"/>
+              <text x="500" y="25" fill="#ede5d8" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">JAM-EAR DSP</text>
+              <text id="pbBadgeDsp" x="500" y="40" fill="#71f0a6" font-family="Cascadia Mono, Consolas, monospace" font-size="9.5" font-weight="700">TAP: INPUT</text>
+            </g>
+
+            <!-- NODE 3B: MAGENTA CUDA -->
+            <g id="pbNodeMag">
+              <rect x="486" y="66" width="184" height="42" rx="4" fill="url(#pbBoxMetal)" stroke="#6e442c" stroke-width="1.4"/>
+              <circle cx="486" cy="88" r="4.5" fill="#12100e" stroke="#e87a3d" stroke-width="1.6"/>
+              <circle cx="670" cy="88" r="4.5" fill="#12100e" stroke="#f29d2c" stroke-width="1.6"/>
+              <circle cx="578" cy="66" r="4" fill="#12100e" stroke="#55cef2" stroke-width="1.5"/>
+              <text x="500" y="83" fill="#ede5d8" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">MAGENTA CUDA</text>
+              <text id="pbBadgeMag" x="500" y="99" fill="#ffc25c" font-family="Cascadia Mono, Consolas, monospace" font-size="9.5" font-weight="700">ACTIVE · LISTEN</text>
+            </g>
+
+            <!-- NODE 4: WASAPI OUT -->
+            <g id="pbNodeOut">
+              <rect x="756" y="30" width="150" height="56" rx="4" fill="url(#pbBoxMetal)" stroke="#5c4b3b" stroke-width="1.4"/>
+              <circle cx="756" cy="48" r="4.5" fill="#12100e" stroke="#55cef2" stroke-width="1.6"/>
+              <circle cx="756" cy="68" r="4.5" fill="#12100e" stroke="#f29d2c" stroke-width="1.6"/>
+              <text x="770" y="51" fill="#ede5d8" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">WASAPI OUT</text>
+              <text id="pbBadgeOut" x="770" y="70" fill="#ffc25c" font-family="Cascadia Mono, Consolas, monospace" font-size="9.5" font-weight="700">WET + MIX</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 3 Hardware Sub-Bays -->
+        <div class="patchbay-grid">
+
+          <!-- Sub-Bay 5A: Audio I/O (WASAPI) -->
+          <div class="rack-col">
+            <div class="rack-col-head">
+              <span class="rack-col-title">AUDIO I/O (WASAPI)</span>
+              <span id="audioDirtyDot" class="dirty-dot">UNAPPLIED</span>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="selInputDevice">INPUT DEVICE</label>
+                <span id="inputRateInfo" class="tele-sub mono">--</span>
+              </div>
+              <select id="selInputDevice" class="hw-select"></select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="selOutputDevice">OUTPUT DEVICE</label>
+                <span id="outputRateInfo" class="tele-sub mono">--</span>
+              </div>
+              <select id="selOutputDevice" class="hw-select"></select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="slBufferFrames">JITTER BUFFER</label>
+                <span id="valBufferFrames" class="mixer-strip-val">2f (80 ms)</span>
+              </div>
+              <input id="slBufferFrames" class="hw-fader fader-amber" type="range" min="1" max="8" step="1" value="2">
+            </div>
+
+            <div class="rack-actions">
+              <button id="btnRefreshDevices" type="button" class="hw-btn hw-btn-sm">REFRESH</button>
+              <button id="btnApplyAudio" type="button" class="hw-btn hw-btn-sm hw-btn-amber">APPLY AUDIO</button>
+            </div>
+          </div>
+
+          <!-- Sub-Bay 5B: Sampling Core -->
+          <div class="rack-col">
+            <div class="rack-col-head">
+              <span class="rack-col-title">SAMPLING CORE</span>
+              <span id="samplingDirtyDot" class="dirty-dot">UNAPPLIED</span>
+            </div>
+
+            <div class="field-group" title="0.00 = greedy deterministic · 1.00 = balanced">
+              <div class="field-label-row">
+                <label class="field-label" for="slTemperature">TEMPERATURE</label>
+                <span id="valTemperature" class="mixer-strip-val">1.00</span>
+              </div>
+              <input id="slTemperature" class="hw-fader fader-amber" type="range" min="0.0" max="2.0" step="0.05" value="1.0" title="0.00 = greedy deterministic · 1.00 = balanced">
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="numTopK">TOP-K (0–1024)</label>
+                <input id="numTopK" type="number" class="hw-num mono" min="0" max="1024" step="1" value="30">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="numSeed">SEED</label>
+                <div class="inline-input-row">
+                  <input id="numSeed" type="number" class="hw-num mono" min="0" max="4294967295" step="1" value="0">
+                  <button id="btnRandomSeed" type="button" class="hw-btn hw-btn-sm" title="Generate random seed">RND</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rack-actions">
+              <button id="btnApplySampling" type="button" class="hw-btn hw-btn-sm hw-btn-amber">APPLY SAMPLING</button>
+            </div>
+          </div>
+
+          <!-- Sub-Bay 5C: CUDA Engine Bay -->
+          <div class="rack-col">
+            <div class="rack-col-head">
+              <span class="rack-col-title">CUDA ENGINE BAY</span>
+              <span id="engineDirtyDot" class="dirty-dot">UNAPPLIED</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="selModel">MODEL GGUF</label>
+              <select id="selModel" class="hw-select"></select>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="selCodecF16">CODEC FP16</label>
+                <select id="selCodecF16" class="hw-select">
+                  <option value="decoder">decoder (recommended)</option>
+                  <option value="all">all (FP16 enc+dec)</option>
+                  <option value="off">off (full F32)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="selWeightType">WEIGHT TYPE</label>
+                <select id="selWeightType" class="hw-select">
+                  <option value="native">native</option>
+                  <option value="q4_k">q4_k</option>
+                  <option value="q4_0">q4_0</option>
+                  <option value="q8_0">q8_0</option>
+                  <option value="f16">f16</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="slGpuThreads">GPU THREADS</label>
+                <span id="valGpuThreads" class="mixer-strip-val">6</span>
+              </div>
+              <input id="slGpuThreads" class="hw-fader fader-cyan" type="range" min="2" max="12" step="1" value="6">
+            </div>
+
+            <div class="rack-actions">
+              <button id="btnUnloadEngine" type="button" class="hw-btn hw-btn-sm hw-btn-red" title="Unload Magenta RT3 from CUDA GPU and free VRAM cleanly">EJECT GPU (FREE VRAM)</button>
+              <button id="btnReloadEngine" type="button" class="hw-btn hw-btn-sm hw-btn-amber">RELOAD MODEL</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SHORTCUT LEGEND -->
+    <footer class="rack-footer">
+      <div class="footer-shortcuts">
+        <span><span class="kbd-hint">L</span> Listen</span>
+        <span><span class="kbd-hint">R</span> Reset Groove</span>
+        <span><span class="kbd-hint">M</span> Mute Band</span>
+        <span><span class="kbd-hint">1–0</span> Presets</span>
+        <span><span class="kbd-hint">TAB</span> Viz View</span>
+        <span><span class="kbd-hint">F</span> Fullscreen</span>
+        <span><span class="kbd-hint">SPACE</span> Freeze</span>
+        <span><span class="kbd-hint">H</span> FS HUD</span>
+        <span><span class="kbd-hint">ALT+1/2/3</span> Rig Mode</span>
+      </div>
+      <span id="footerFrames" class="mono">Frames: 0</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- RELOADING BUSY OVERLAY -->
+<div id="reloadOverlay" class="reload-overlay" role="dialog" aria-modal="true" aria-labelledby="reloadModalTitle">
+  <div class="reload-modal">
+    <div class="spinner"></div>
+    <div id="reloadModalTitle" class="reload-modal-title">RELOADING MAGENTA RT-3 CUDA ENGINE</div>
+    <div id="reloadModalSub" class="reload-modal-sub">Loading GGUF weights and warming up CUDA kernels...</div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION STACK -->
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

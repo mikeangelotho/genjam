@@ -1,0 +1,1084 @@
+/* ==========================================================================
+   GENJAM // RACK LAYOUT — Units 01..05, CRT Stage, Fullscreen HUD, Responsive
+   ========================================================================== */
+
+/* ==================== UNIT 01: STICKY MASTER ROUTER & METER BRIDGE ==================== */
+.master-sticky-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  padding: 0 0 3px;
+  background: #060504;
+}
+
+.master-body {
+  padding: 8px 30px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.master-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.master-brand-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.master-mode-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.master-right-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Telemetry VFD Strip inside Master Bar */
+.telemetry-vfd {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 4px 9px;
+}
+
+.tele-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tele-sep {
+  width: 1px;
+  height: 13px;
+  background: #2f2822;
+}
+
+.tele-label {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tele-val {
+  color: var(--amber-hi);
+  font-weight: 700;
+}
+
+.tele-sub {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1px solid #352e27;
+  background: #0b0a08;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.conn-pill.connected {
+  border-color: var(--green-border);
+  color: var(--green-hi);
+}
+.conn-pill.connected .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #d4ffe5 0%, var(--green) 52%, #136b36 100%);
+  box-shadow: 0 0 8px rgba(56, 217, 124, 0.85);
+}
+
+.conn-pill.disconnected {
+  border-color: var(--red-border);
+  color: var(--red-hi);
+  background: #24100e;
+}
+.conn-pill.disconnected .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #ffd9d5 0%, var(--red) 52%, #7a1811 100%);
+  box-shadow: 0 0 8px rgba(232, 76, 61, 0.85);
+  animation: hwPulse 1s infinite ease-in-out;
+}
+
+.reload-badge {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-hi);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.reload-badge.visible {
+  display: inline-flex;
+}
+
+/* Dual Bridge VU Meter Row */
+.meters-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ==================== MAIN RACK STACK (DEEP 3PX CAVITY SEAMS) ==================== */
+.rack-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 0;
+}
+
+/* ==================== UNIT 02: JAM-EAR MK-II CRT ANALYZER ==================== */
+.scope-body {
+  padding: 10px 30px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.scope-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scope-toolbar-left,
+.scope-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Bitbend Deck Sub-Toolbar (visible only in Bitbend mode) */
+.bitbend-deck-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #121714 0%, #0c100d 100%);
+  border: 1px solid #2c382f;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.bitbend-deck-bar.visible {
+  display: flex;
+}
+
+.bitbend-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bitbend-knob-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bitbend-status-vfd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cyan-hi);
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: #070908;
+  border: 1px solid #26353a;
+  white-space: nowrap;
+}
+
+/* Stepped Concave Dark-Anodized CRT Hood & Live Ambient Phosphor Bounce */
+.crt-stage {
+  --crt-bounce-rgb: 91, 232, 168;
+  --crt-bounce-alpha: 0.08;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, #0b0e0b 0%, #151a16 14%, #0d100d 84%, #1a211b 100%);
+  padding: 11px 11px 13px;
+  border: 1px solid #2e3730;
+  border-top-color: #0b0e0b;
+  border-bottom-color: #465248;
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.96),
+    inset 6px 0 12px rgba(0, 0, 0, 0.78),
+    inset -6px 0 12px rgba(0, 0, 0, 0.78),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.04),
+    0 2px 10px rgba(0, 0, 0, 0.72);
+}
+
+/* Stepped inner chamfer groove around the recessed CRT tube */
+.crt-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid rgba(255, 245, 230, 0.05);
+  border-top-color: rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Live ambient phosphor reflection along bottom inner hood lip */
+.crt-stage::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 9px;
+  border-radius: 0 0 6px 6px;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 76% 100% at 50% 0%,
+    rgba(var(--crt-bounce-rgb), var(--crt-bounce-alpha)) 0%,
+    transparent 82%
+  );
+  transition: opacity 0.12s linear;
+}
+
+.crt-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 360px;
+  height: clamp(360px, 44vh, 520px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #0c140e 0%, #050806 72%, #020302 100%);
+  border: 2px solid #040504;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.92),
+    inset 0 0 42px rgba(0, 0, 0, 0.94),
+    inset 0 0 8px rgba(56, 217, 124, 0.11);
+}
+
+/* Subtle curved corner glass specular reflection */
+.crt-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 13;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 36% 18% at 14% 7%, rgba(235, 255, 244, 0.075) 0%, transparent 72%),
+    radial-gradient(ellipse 26% 14% at 88% 8%, rgba(235, 255, 244, 0.04) 0%, transparent 70%),
+    linear-gradient(176deg, rgba(220, 255, 232, 0.035) 0%, transparent 18%);
+}
+
+/* Single crisp low-moire CSS scanline layer + glass corner vignette */
+.crt-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.56) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.crt-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 2;
+}
+
+.crt-view.active {
+  display: block;
+}
+
+.crt-view > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* CRT Freeze / Drag-Drop Overlays */
+.crt-freeze-tag {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 15;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(15, 13, 10, 0.85);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-hi);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.crt-stage.is-frozen .crt-freeze-tag {
+  display: inline-flex;
+}
+
+.crt-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(10, 18, 14, 0.84);
+  border: 2px dashed var(--amber-hi);
+  border-radius: 10px;
+  color: var(--amber-hi);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.crt-viewport.dragover .crt-drop-overlay {
+  display: flex;
+}
+
+/* Fullscreen Stage Mode (Native Fullscreen API + CSS Fixed Fallback) */
+body.stage-fullscreen-active {
+  overflow: hidden;
+}
+
+body.stage-fullscreen-active #unitScope {
+  z-index: 300;
+  overflow: visible;
+  isolation: auto;
+}
+
+body.stage-fullscreen-active .rack-rail,
+body.stage-fullscreen-active .master-sticky-wrap,
+body.stage-fullscreen-active .rack-screw,
+body.stage-fullscreen-active #unitScope > .unit-header,
+body.stage-fullscreen-active .mid-rack-grid,
+body.stage-fullscreen-active #unitPatchbay,
+body.stage-fullscreen-active .rack-footer {
+  visibility: hidden;
+}
+
+.crt-stage:fullscreen,
+.crt-stage.stage-fullscreen-fallback {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  z-index: 220 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #030403 !important;
+}
+
+.crt-stage:fullscreen .crt-viewport,
+.crt-stage.stage-fullscreen-fallback .crt-viewport {
+  height: 100% !important;
+  min-height: 100% !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+.crt-stage:fullscreen::before,
+.crt-stage:fullscreen::after,
+.crt-stage.stage-fullscreen-fallback::before,
+.crt-stage.stage-fullscreen-fallback::after {
+  display: none;
+}
+
+.crt-stage:fullscreen .crt-viewport::before,
+.crt-stage:fullscreen .crt-viewport::after,
+.crt-stage.stage-fullscreen-fallback .crt-viewport::before,
+.crt-stage.stage-fullscreen-fallback .crt-viewport::after {
+  border-radius: 0;
+}
+
+/* Floating Fullscreen HUD Overlay (toggled with H) */
+.fs-hud {
+  display: none;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 25;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: rgba(16, 14, 12, 0.82);
+  border: 1px solid rgba(242, 157, 44, 0.42);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.82);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.crt-stage:fullscreen .fs-hud,
+.crt-stage.stage-fullscreen-fallback .fs-hud {
+  display: flex;
+}
+
+.crt-stage.hud-hidden .fs-hud {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.fs-hud-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.fs-hud-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--amber-hi);
+}
+
+.fs-hud-restore-hint {
+  display: none;
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 24;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(237, 229, 216, 0.55);
+  background: rgba(12, 10, 9, 0.65);
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.crt-stage:fullscreen.hud-hidden .fs-hud-restore-hint,
+.crt-stage.stage-fullscreen-fallback.hud-hidden .fs-hud-restore-hint {
+  display: inline-flex;
+}
+
+/* ==================== VFD MUSICAL READOUT STRIP BELOW CRT ==================== */
+.vfd-music-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, auto)) 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 11px;
+}
+
+.vfd-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 10px;
+  border-right: 1px solid #24201b;
+  min-width: 78px;
+}
+
+.vfd-cell-label {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vfd-cell-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber-hi);
+  text-shadow: 0 0 8px rgba(242, 157, 44, 0.36);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.vfd-cell-val.green {
+  color: var(--green-hi);
+  text-shadow: 0 0 8px rgba(56, 217, 124, 0.36);
+}
+
+.vfd-cell-val.cyan {
+  color: var(--cyan-hi);
+  text-shadow: 0 0 8px rgba(76, 201, 240, 0.36);
+}
+
+.beat-jewel {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2b2114;
+  border: 1px solid #4d381c;
+  flex-shrink: 0;
+  transition: transform 0.05s linear;
+}
+
+.vfd-bars-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.vfd-mini-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vfd-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.vfd-mini-track {
+  position: relative;
+  height: 7px;
+  border-radius: 2px;
+  background: #141210;
+  border: 1px solid #2b251e;
+  overflow: hidden;
+}
+
+.vfd-mini-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #b86a18, var(--amber-hi));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.vfd-mini-fill.cyan {
+  background: linear-gradient(90deg, #1e7396, var(--cyan-hi));
+}
+
+.vfd-mini-fill.red {
+  background: linear-gradient(90deg, #8f2d1e, #f27c44);
+}
+
+.vfd-mini-fill.green {
+  background: linear-gradient(90deg, #1b7843, var(--green-hi));
+}
+
+/* Bipolar Mood Bar (MIN <-> MAJ) — Compositor-Only scaleX from center */
+.vfd-mood-center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #52483e;
+  z-index: 2;
+}
+
+.vfd-mood-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  background: #6e6255;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ==================== MIDDLE RACK TIER: UNIT 03 (MAGENTA) + UNIT 04 (MIXER) ==================== */
+.mid-rack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 3px;
+  align-items: stretch;
+}
+
+/* When in visualizer-only mode, stack compactly: Standby Magenta plate + full-width compact Guitar/Recorder bar */
+.mid-rack-grid.mode-visualizer {
+  grid-template-columns: 1fr;
+}
+
+/* Unit 03 Signature Detail: Razor-Thin Kinetic Neural Inference Filament Seam */
+.neural-filament {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -1px;
+  height: 2px;
+  background: #0b0705;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.neural-filament-core {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(218, 108, 48, 0.72) 14%,
+    #ffc461 50%,
+    rgba(218, 108, 48, 0.72) 86%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(242, 157, 44, 0.82);
+  transform-origin: center center;
+  transform: scaleX(0.32);
+  opacity: 0.25;
+  will-change: transform, opacity;
+}
+
+.unit-magenta.is-standby .neural-filament-core {
+  opacity: 0 !important;
+  transform: scaleX(0) !important;
+}
+
+.magenta-body {
+  padding: 11px 30px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sub-bay {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 226, 190, 0.04);
+}
+
+.sub-bay:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.sub-bay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.style-prompt-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.style-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== UNIT 04: RUST-LINE 3CH MIXER & REEL-TO-REEL ==================== */
+.mixer-body {
+  padding: 11px 30px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mixer-strip {
+  background: linear-gradient(180deg, rgba(16, 14, 12, 0.72), rgba(11, 10, 8, 0.86));
+  border: 1px solid #332c25;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.75);
+}
+
+.mixer-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mixer-strip-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-silk);
+}
+
+.mixer-strip-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-hi);
+}
+.mixer-strip-val.green { color: var(--green-hi); }
+.mixer-strip-val.cyan { color: var(--cyan-hi); }
+
+.mixer-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Compact horizontal Guitar Input / Dry Monitor layout in Visualizer-Only mode */
+.unit-mixer.is-viz-compact .mixer-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.unit-mixer.is-viz-compact .mixer-band-strip {
+  opacity: 0.48;
+}
+
+/* ==================== UNIT 05: STUDIO PATCHBAY REAR ROUTING DRAWER ==================== */
+.patchbay-toggle-bar {
+  appearance: none;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255, 232, 198, 0.03), rgba(0, 0, 0, 0.18));
+  border: none;
+  color: var(--text-silk);
+  padding: 9px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.patchbay-toggle-bar:hover {
+  background: linear-gradient(180deg, rgba(255, 232, 198, 0.06), rgba(0, 0, 0, 0.22));
+}
+
+.rack-summary {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: right;
+}
+
+.rack-chevron {
+  color: var(--amber-hi);
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.patchbay-drawer {
+  border-top: 1px solid rgba(0, 0, 0, 0.65);
+  padding: 12px 30px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.patchbay-drawer.collapsed {
+  display: none;
+}
+
+/* Animated SVG Signal-Flow Patchbay Diagram */
+.patchbay-diagram-well {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    #0b0a08;
+  border: 1px solid #332c25;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+  overflow-x: auto;
+}
+
+.patchbay-svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: 116px;
+}
+
+.pb-cable-active {
+  stroke-dasharray: 7 5;
+  animation: cableFlow 0.75s linear infinite;
+}
+
+/* 3 Hardware Sub-Bays inside Patchbay */
+.patchbay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rack-col {
+  background: linear-gradient(180deg, #13110f, #0d0c0a);
+  border: 1px solid #302922;
+  border-radius: 4px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.rack-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2b241e;
+}
+
+.rack-col-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass-hi);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-bone);
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.inline-input-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.rack-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==================== FOOTER SHORTCUT LEGEND ==================== */
+.rack-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 6px 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.footer-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1120px) {
+  .mid-rack-grid {
+    grid-template-columns: 1fr;
+  }
+  .unit-mixer.is-viz-compact .mixer-body {
+    grid-template-columns: 1fr;
+  }
+  .patchbay-grid {
+    grid-template-columns: 1fr;
+  }
+  .vfd-music-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vfd-bars-group {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px solid #24201b;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --rail-width: 14px;
+  }
+  .rack-cabinet {
+    padding: 0 var(--rail-width) 16px;
+  }
+  .unit-header,
+  .master-body,
+  .scope-body,
+  .magenta-body,
+  .mixer-body,
+  .patchbay-toggle-bar,
+  .patchbay-drawer {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .preset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .knob-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rack-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .rack-rail {
+    display: none;
+  }
+  .rack-cabinet {
+    padding: 0 4px 16px;
+  }
+  .unit-header,
+  .master-body,
+  .scope-body,
+  .magenta-body,
+  .mixer-body,
+  .patchbay-toggle-bar,
+  .patchbay-drawer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .meters-row {
+    grid-template-columns: 1fr;
+  }
+  .preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+  .vfd-bars-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

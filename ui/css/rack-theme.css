@@ -1,0 +1,823 @@
+/* ==========================================================================
+   GENJAM // RACK THEME — Boutique 19-Inch Flush-Bolted Studio Rack
+   100% offline CSS + single startup-cached canvas micro-grain tile (zero SVG filters)
+   ========================================================================== */
+
+:root {
+  /* Workshop Cast-Iron Backdrop & Rack Cavity */
+  --bg-workshop: #0e0c0a;
+  --bg-rail: #1d1a17;
+  --bg-vfd: #090806;
+
+  /* Hardware Unit Faceplates (distinct anodized/machined materials bolted into one tower) */
+  --face-master-top: #2c2926;
+  --face-master-bot: #181614;
+  --face-scope-top: #202822;
+  --face-scope-bot: #121713;
+  --face-magenta-top: #2c201a;
+  --face-magenta-bot: #16110e;
+  --face-mixer-top: #272521;
+  --face-mixer-bot: #161412;
+  --face-patch-top: #1e1c1a;
+  --face-patch-bot: #12100f;
+
+  /* Oxidized Copper & Machined Brass Accents */
+  --rust-bright: #c46431;
+  --brass-hi: #dcb671;
+  --brass-dark: #594321;
+
+  /* Borders & Seams */
+  --seam-mid: #2f2a25;
+  --seam-hi: #4b433b;
+
+  /* High-Contrast Silkscreen & VFD Typography */
+  --text-silk: #eee6da;
+  --text-bone: #c6baa6;
+  --text-muted: #8c8172;
+  --text-faint: #645b4f;
+
+  /* Phosphor / Lamp / Jewel Accents */
+  --amber: #f29d2c;
+  --amber-hi: #ffc461;
+  --amber-bg: rgba(242, 157, 44, 0.14);
+  --amber-border: rgba(242, 157, 44, 0.58);
+
+  --green: #38d97c;
+  --green-hi: #71f0a6;
+  --green-border: rgba(56, 217, 124, 0.56);
+
+  --cyan: #4cc9f0;
+  --cyan-hi: #88e0fb;
+  --cyan-border: rgba(76, 201, 240, 0.56);
+
+  --red: #e84c3d;
+  --red-hi: #ff7e70;
+  --red-border: rgba(232, 76, 61, 0.65);
+
+  --violet: #b68df5;
+  --violet-hi: #d6bcff;
+
+  /* Populated once at startup with a tiny 96x96 offscreen canvas noise PNG (zero feTurbulence overhead) */
+  --tex-noise: none;
+
+  --font-ui: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+
+  --radius-unit: 2px;
+  --radius-sm: 3px;
+  --rail-width: 24px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-workshop);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(164, 82, 38, 0.12), transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.01) 0px,
+      rgba(255, 255, 255, 0.01) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  color: var(--text-silk);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 19-INCH FLUSH-BOLTED STUDIO RACK CABINET & RAILS ==================== */
+.rack-cabinet {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 var(--rail-width) 16px;
+  min-height: 100vh;
+  background: #060504;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 224, 185, 0.05),
+    inset -1px 0 0 rgba(255, 224, 185, 0.05),
+    0 0 72px rgba(0, 0, 0, 0.9);
+}
+
+/* Left & Right 19-inch Punched Steel Rack Rails */
+.rack-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--rail-width);
+  z-index: 50;
+  pointer-events: none;
+  background-color: var(--bg-rail);
+  background-image:
+    /* Punched EIA-310 rack-unit mounting slots */
+    radial-gradient(ellipse 4.5px 2.6px at 50% 13px, #050404 58%, rgba(165, 84, 42, 0.34) 76%, transparent 100%),
+    radial-gradient(ellipse 4.5px 2.6px at 50% 33px, #050404 58%, rgba(165, 84, 42, 0.24) 76%, transparent 100%),
+    radial-gradient(ellipse 4.5px 2.6px at 50% 53px, #050404 58%, rgba(165, 84, 42, 0.34) 76%, transparent 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(255, 232, 198, 0.09) 22%, rgba(145, 72, 34, 0.14) 52%, rgba(0, 0, 0, 0.72) 100%);
+  background-size: 100% 66px, 100% 66px, 100% 66px, 100% 100%;
+  border-color: #2f2822;
+}
+
+.rack-rail-left {
+  left: max(0px, calc(50% - 750px));
+  border-right: 1px solid #3c342c;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 228, 190, 0.08),
+    inset -4px 0 8px rgba(0, 0, 0, 0.78),
+    3px 0 10px rgba(0, 0, 0, 0.75);
+}
+
+.rack-rail-right {
+  right: max(0px, calc(50% - 750px));
+  border-left: 1px solid #3c342c;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 228, 190, 0.08),
+    inset 4px 0 8px rgba(0, 0, 0, 0.78),
+    -3px 0 10px rgba(0, 0, 0, 0.75);
+}
+
+/* ==================== RACK HARDWARE UNIT BASE (FLUSH-BOLTED WITH ANODIZED EARS) ==================== */
+.rack-unit {
+  position: relative;
+  border-radius: var(--radius-unit);
+  border: 1px solid var(--seam-mid);
+  border-top-color: var(--seam-hi);
+  border-bottom-color: #060504;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 206, 0.11),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.72),
+    inset 22px 0 0 -21px rgba(255, 232, 198, 0.06),
+    inset -22px 0 0 -21px rgba(255, 232, 198, 0.06),
+    0 2px 5px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Sculpted anodized side rack-ear channels + warm corner patina */
+.rack-unit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    /* Left & right machined anodized rack ears with recessed vertical bevel grooves */
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.34) 0px,
+      rgba(255, 234, 204, 0.045) 4px,
+      rgba(0, 0, 0, 0.16) 17px,
+      rgba(0, 0, 0, 0.72) 19px,
+      rgba(255, 232, 198, 0.07) 20px,
+      transparent 21px,
+      transparent calc(100% - 21px),
+      rgba(255, 232, 198, 0.07) calc(100% - 20px),
+      rgba(0, 0, 0, 0.72) calc(100% - 19px),
+      rgba(0, 0, 0, 0.16) calc(100% - 17px),
+      rgba(255, 234, 204, 0.045) calc(100% - 4px),
+      rgba(0, 0, 0, 0.34) 100%
+    ),
+    /* Subtle aged corner patina */
+    radial-gradient(circle at 0% 0%, rgba(164, 78, 34, 0.15) 0%, transparent 16%),
+    radial-gradient(circle at 100% 0%, rgba(138, 62, 26, 0.13) 0%, transparent 15%),
+    radial-gradient(circle at 0% 100%, rgba(170, 82, 36, 0.18) 0%, transparent 18%),
+    radial-gradient(circle at 100% 100%, rgba(146, 68, 28, 0.16) 0%, transparent 17%),
+    linear-gradient(180deg, rgba(255, 238, 210, 0.03) 0%, transparent 12%, transparent 92%, rgba(145, 68, 30, 0.12) 100%);
+}
+
+/* Lightweight hairline brushed aluminum grain + single startup-baked micro-noise tile */
+.rack-unit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 245, 230, 0.018) 0px,
+      rgba(255, 245, 230, 0.018) 1px,
+      rgba(0, 0, 0, 0.025) 1px,
+      rgba(0, 0, 0, 0.025) 2px
+    ),
+    var(--tex-noise);
+  background-size: 100% 2px, 96px 96px;
+  opacity: 0.72;
+}
+
+.rack-unit > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Distinct Per-Unit Machined Anodized Finishes */
+.unit-master {
+  background: linear-gradient(180deg, var(--face-master-top) 0%, var(--face-master-bot) 100%);
+  border-top-color: #544d46;
+  border-bottom: 2px solid #59331d;
+}
+
+.unit-scope {
+  background: linear-gradient(180deg, var(--face-scope-top) 0%, var(--face-scope-bot) 100%);
+  border-top-color: #3f4e42;
+}
+
+.unit-magenta {
+  background: linear-gradient(180deg, var(--face-magenta-top) 0%, var(--face-magenta-bot) 100%);
+  border-top-color: #664230;
+}
+
+.unit-mixer {
+  background: linear-gradient(180deg, var(--face-mixer-top) 0%, var(--face-mixer-bot) 100%);
+  border-top-color: #4f4840;
+}
+
+.unit-patchbay {
+  background: linear-gradient(180deg, var(--face-patch-top) 0%, var(--face-patch-bot) 100%);
+  border-top-color: #413b35;
+}
+
+/* ==================== FLUSH-ALIGNED RACK-MOUNT HARDWARE BOLTS ==================== */
+.rack-screw {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 34% 28%, #8d8377 0%, #4b443d 52%, #1d1916 100%);
+  border: 1px solid #0e0c0a;
+  box-shadow:
+    /* Recessed oval rack-ear slot washer halo */
+    0 0 0 1.5px rgba(8, 7, 6, 0.9),
+    0 0 0 2.6px rgba(155, 82, 40, 0.28),
+    inset 0 1px 1px rgba(255, 242, 220, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.rack-screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  height: 1.5px;
+  background: #120f0d;
+  box-shadow: 0 1px 0 rgba(255, 232, 200, 0.18);
+  transform: translateY(-50%) rotate(var(--screw-rot, 24deg));
+}
+
+.rack-screw.tl { top: 8px; left: 4px; --screw-rot: 22deg; }
+.rack-screw.tr { top: 8px; right: 4px; --screw-rot: -37deg; }
+.rack-screw.bl { bottom: 8px; left: 4px; --screw-rot: 68deg; }
+.rack-screw.br { bottom: 8px; right: 4px; --screw-rot: -14deg; }
+
+/* Turned brass bolts for Tektronix olive-slate Unit 02 */
+.unit-scope .rack-screw {
+  background: radial-gradient(circle at 34% 28%, #d8b26e 0%, #7d5d2d 55%, #2a1e10 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(8, 7, 6, 0.9),
+    0 0 0 2.6px rgba(168, 122, 54, 0.34),
+    inset 0 1px 1px rgba(255, 240, 198, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* Oxidized copper-bronze bolts for Magenta RT-3 Unit 03 */
+.unit-magenta .rack-screw {
+  background: radial-gradient(circle at 34% 28%, #cf8459 0%, #733e23 55%, #28140b 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(8, 7, 6, 0.9),
+    0 0 0 2.6px rgba(196, 100, 49, 0.34),
+    inset 0 1px 1px rgba(255, 214, 186, 0.32),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ==================== STAMPED NAMEPLATES & SILKSCREEN HEADERS ==================== */
+.unit-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 30px 7px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: 0 1px 0 rgba(255, 232, 198, 0.05);
+  background: linear-gradient(180deg, rgba(255, 235, 208, 0.035), rgba(0, 0, 0, 0.18));
+}
+
+.unit-id-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.unit-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brass-hi);
+  background: linear-gradient(180deg, #2d241b, #1a140f);
+  border: 1px solid var(--brass-dark);
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 160, 0.14);
+}
+
+.unit-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-silk);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.unit-subtitle {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Stamped Brass GENJAM Nameplate */
+.brass-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #c79e59 0%, #9b7334 52%, #6d4f20 100%);
+  border: 1px solid #402c10;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.55),
+    inset 0 -1px 1px rgba(45, 25, 5, 0.65),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+  color: #1b130a;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 232, 180, 0.4);
+  white-space: nowrap;
+}
+
+.brass-rivet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0d7a2, #5c4017);
+  box-shadow: 0 1px 0 rgba(255, 235, 190, 0.4);
+}
+
+.mustang-badge {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3c2512, #24160a);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-hi);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 204, 115, 0.2);
+}
+
+.mustang-badge.visible {
+  display: inline-flex;
+}
+
+/* ==================== JEWEL LEDS & HARDWARE STATUS PILLS ==================== */
+.jewel-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 35% 35%, #4a4540, #1c1917 75%);
+  border: 1px solid #0b0a09;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.jewel-led.on-green {
+  background: radial-gradient(circle at 32% 30%, #d4ffe5 0%, var(--green) 52%, #136b36 100%);
+  box-shadow: 0 0 8px rgba(56, 217, 124, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.jewel-led.on-amber {
+  background: radial-gradient(circle at 32% 30%, #fff1cc 0%, var(--amber) 52%, #8c4c08 100%);
+  box-shadow: 0 0 8px rgba(242, 157, 44, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.jewel-led.on-cyan {
+  background: radial-gradient(circle at 32% 30%, #e0f9ff 0%, var(--cyan) 52%, #115d78 100%);
+  box-shadow: 0 0 8px rgba(76, 201, 240, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid #38312a;
+  background: #141210;
+  color: var(--text-bone);
+  white-space: nowrap;
+}
+
+.pill-muted {
+  background: #141210;
+  border-color: #312b25;
+  color: var(--text-muted);
+}
+
+.pill-green {
+  background: rgba(24, 58, 37, 0.65);
+  border-color: var(--green-border);
+  color: var(--green-hi);
+}
+
+.pill-amber {
+  background: rgba(68, 42, 14, 0.65);
+  border-color: var(--amber-border);
+  color: var(--amber-hi);
+}
+
+.pill-cyan {
+  background: rgba(16, 48, 62, 0.68);
+  border-color: var(--cyan-border);
+  color: var(--cyan-hi);
+}
+
+.pill-red {
+  background: rgba(74, 21, 18, 0.72);
+  border-color: var(--red-border);
+  color: var(--red-hi);
+}
+
+/* ==================== RECESSED VFD TELEMETRY DISPLAY ==================== */
+.vfd-well {
+  background: linear-gradient(180deg, #070706 0%, #0e0d0b 100%);
+  border: 1px solid #2d2822;
+  border-top-color: #060504;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 232, 198, 0.06);
+}
+
+/* ==================== STANDBY BLANKING RACK PLATES ==================== */
+.rack-unit.is-standby .unit-active-body {
+  display: none !important;
+}
+
+.rack-unit.is-standby .unit-header-controls {
+  display: none !important;
+}
+
+.unit-standby-plate {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 30px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #1b1917 0%, #12100e 100%);
+  border-top: 1px solid rgba(255, 230, 195, 0.04);
+}
+
+.rack-unit.is-standby .unit-standby-plate {
+  display: flex;
+}
+
+.standby-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.standby-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.standby-sub {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.standby-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== BOOT / WARMUP FACEPLATE BANNER ==================== */
+.boot-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(242, 157, 44, 0.06) 0px,
+      rgba(242, 157, 44, 0.06) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    #1c150d;
+  border: 1px solid var(--amber-border);
+  box-shadow: inset 0 1px 0 rgba(255, 214, 138, 0.14);
+}
+
+.boot-banner.visible {
+  display: flex;
+}
+
+.boot-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boot-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--amber-hi);
+}
+
+.boot-sub {
+  font-size: 11px;
+  color: var(--text-bone);
+}
+
+/* ==================== ERROR BANNER, OVERLAYS & TOASTS ==================== */
+.error-banner {
+  display: none;
+  margin: 8px 0 0;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #3a1714, #260f0d);
+  border: 1px solid var(--red-border);
+  border-radius: var(--radius-sm);
+  color: #ffd0ca;
+  font-size: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.error-banner.visible {
+  display: flex;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 194, 92, 0.25);
+  border-top-color: var(--amber-hi);
+  border-radius: 50%;
+  animation: hwSpin 0.78s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes hwSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hwPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes reelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cableFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tapeFlutter {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-0.45px); }
+  55% { transform: translateY(0.35px); }
+  80% { transform: translateY(-0.2px); }
+}
+
+@keyframes tapeSheen {
+  from { stroke-dashoffset: 16; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Reloading Overlay */
+.reload-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(11, 9, 8, 0.84);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reload-overlay.visible {
+  display: flex;
+}
+
+.reload-modal {
+  position: relative;
+  background: linear-gradient(180deg, #27221d, #171412);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-unit);
+  padding: 20px 26px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 224, 175, 0.14);
+}
+
+.reload-modal .spinner {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+
+.reload-modal-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--amber-hi);
+  text-transform: uppercase;
+}
+
+.reload-modal-sub {
+  font-size: 12px;
+  color: var(--text-bone);
+}
+
+/* Toast Notifications */
+.toast-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  pointer-events: none;
+  max-width: 370px;
+}
+
+.toast {
+  pointer-events: auto;
+  background: linear-gradient(180deg, #26221e, #191614);
+  border: 1px solid #493f35;
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--text-silk);
+  font-size: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toast.ok { border-left-color: var(--green); }
+.toast.info { border-left-color: var(--cyan); }
+.toast.warn { border-left-color: var(--amber); }
+.toast.err {
+  border-left-color: var(--red);
+  background: linear-gradient(180deg, #321815, #21100e);
+  border-color: var(--red-border);
+}
+
+/* Stencil Section Dividers inside Units */
+.bay-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-bone);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bay-accent {
+  width: 3px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--amber);
+  display: inline-block;
+}
+
+.bay-accent.green { background: var(--green); }
+.bay-accent.cyan { background: var(--cyan); }
+.bay-accent.red { background: var(--red); }
+.bay-accent.copper { background: var(--rust-bright); }
+
+.dirty-dot {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-hi);
+}
+
+.dirty-dot.visible {
+  display: inline-block;
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text-bone);
+  border: 1px solid rgba(255, 232, 195, 0.15);
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #100e0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #38312a;
+  border-radius: 4px;
+  border: 2px solid #100e0c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52453a;
+}

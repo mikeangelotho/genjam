@@ -1,0 +1,1463 @@
+/* ==========================================================================
+   GENJAM // HARDWARE CONTROLS — Switches, Knobs, Faders, Pads, Jacks, Reels
+   ========================================================================== */
+
+/* ==================== TACTILE HARDWARE PUSHBUTTONS ==================== */
+.hw-btn {
+  appearance: none;
+  border: 1px solid #473f36;
+  border-top-color: #61574b;
+  border-bottom-color: #14110f;
+  background: linear-gradient(180deg, #342f2a 0%, #23201c 58%, #1c1916 100%);
+  color: var(--text-silk);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 210, 0.13),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+  transition: background 0.08s ease, border-color 0.08s ease, color 0.08s ease, transform 0.06s ease, box-shadow 0.08s ease;
+}
+
+.hw-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #403a33 0%, #2b2722 60%, #221f1b 100%);
+  border-color: #6b5f52;
+  color: #ffffff;
+}
+
+.hw-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hw-btn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.hw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hw-btn-sm {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.hw-btn-amber {
+  background: linear-gradient(180deg, #4b3117 0%, #31200f 100%);
+  border-color: var(--amber-border);
+  border-top-color: rgba(255, 206, 118, 0.72);
+  color: var(--amber-hi);
+}
+.hw-btn-amber:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5e3d1c 0%, #3e2812 100%);
+  border-color: var(--amber-hi);
+}
+
+.hw-btn-green {
+  background: linear-gradient(180deg, #1b3d28 0%, #11281a 100%);
+  border-color: var(--green-border);
+  border-top-color: rgba(113, 240, 166, 0.65);
+  color: var(--green-hi);
+}
+.hw-btn-green:hover:not(:disabled) {
+  background: linear-gradient(180deg, #224d33 0%, #163321 100%);
+  border-color: var(--green-hi);
+}
+
+.hw-btn-cyan {
+  background: linear-gradient(180deg, #173745 0%, #0f242e 100%);
+  border-color: var(--cyan-border);
+  border-top-color: rgba(136, 224, 251, 0.65);
+  color: var(--cyan-hi);
+}
+.hw-btn-cyan:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1e4759 0%, #14303d 100%);
+  border-color: var(--cyan-hi);
+}
+
+.hw-btn-red {
+  background: linear-gradient(180deg, #4f1d18 0%, #33120f 100%);
+  border-color: var(--red-border);
+  border-top-color: rgba(255, 134, 122, 0.65);
+  color: var(--red-hi);
+}
+.hw-btn-red:hover:not(:disabled) {
+  background: linear-gradient(180deg, #64241d 0%, #421713 100%);
+  border-color: var(--red-hi);
+}
+
+.hw-btn-plunger {
+  background: linear-gradient(180deg, #5c2719 0%, #3d180f 65%, #2b100a 100%);
+  border-color: #9e482f;
+  border-top-color: #c9684b;
+  color: #ffe0d1;
+}
+.hw-btn-plunger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #70301f 0%, #4c1e13 100%);
+  border-color: #d97757;
+}
+
+.hw-btn.is-latched {
+  background: linear-gradient(180deg, #241c13 0%, #1b140d 100%);
+  border-color: var(--amber);
+  color: var(--amber-hi);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 8px rgba(242, 157, 44, 0.25);
+}
+
+/* ==================== 3-WAY ILLUMINATED MODE LATCH SWITCH ==================== */
+.mode-latch-bank {
+  display: inline-flex;
+  align-items: stretch;
+  background: #0d0c0a;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 4px;
+  border: 1px solid #3c342c;
+  border-top-color: #080706;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 232, 198, 0.08);
+}
+
+.mode-latch-btn {
+  appearance: none;
+  border: 1px solid #352f29;
+  border-top-color: #4f463d;
+  background: linear-gradient(180deg, #2b2723 0%, #1b1815 100%);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 200, 0.08), 0 1px 2px rgba(0, 0, 0, 0.7);
+  transition: all 0.1s ease;
+}
+
+.mode-latch-btn:hover {
+  color: var(--text-silk);
+  background: linear-gradient(180deg, #35302b 0%, #231f1b 100%);
+}
+
+.mode-latch-btn.active {
+  color: var(--text-silk);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.mode-latch-btn.active[data-mode="visualizer"] {
+  background: linear-gradient(180deg, #172e20 0%, #0f1f15 100%);
+  border-color: var(--green-border);
+  color: var(--green-hi);
+}
+.mode-latch-btn.active[data-mode="visualizer"] .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #d4ffe5 0%, var(--green) 52%, #136b36 100%);
+  box-shadow: 0 0 9px rgba(56, 217, 124, 0.85);
+}
+
+.mode-latch-btn.active[data-mode="both"] {
+  background: linear-gradient(180deg, #3a2712 0%, #24180b 100%);
+  border-color: var(--amber-border);
+  color: var(--amber-hi);
+}
+.mode-latch-btn.active[data-mode="both"] .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #fff1cc 0%, var(--amber) 52%, #8c4c08 100%);
+  box-shadow: 0 0 9px rgba(242, 157, 44, 0.9);
+}
+
+.mode-latch-btn.active[data-mode="magenta"] {
+  background: linear-gradient(180deg, #382218 0%, #22140e 100%);
+  border-color: rgba(214, 122, 68, 0.72);
+  color: #ffc59e;
+}
+.mode-latch-btn.active[data-mode="magenta"] .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #ffe6d4 0%, #eb7a3c 52%, #7a3110 100%);
+  box-shadow: 0 0 9px rgba(235, 122, 60, 0.88);
+}
+
+/* ==================== BAKELITE CRT MODE PUSHBUTTONS ==================== */
+.bakelite-bank {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px;
+  background: #0c0e0c;
+  border: 1px solid #2d352e;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.bakelite-btn {
+  appearance: none;
+  border: 1px solid #394039;
+  border-top-color: #545e54;
+  background: linear-gradient(180deg, #2d312c 0%, #1c1f1c 70%, #151715 100%);
+  color: #b7c2b6;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 3px rgba(0, 0, 0, 0.65);
+  transition: all 0.08s ease;
+}
+
+.bakelite-btn:hover {
+  color: #eef5ed;
+  border-color: #637063;
+}
+
+.bakelite-btn.active {
+  background: linear-gradient(180deg, #1b2d22 0%, #121f17 100%);
+  border-color: var(--green-border);
+  color: var(--green-hi);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), 0 0 8px rgba(56, 217, 124, 0.22);
+}
+
+.bakelite-btn.active .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #d4ffe5 0%, var(--green) 52%, #136b36 100%);
+  box-shadow: 0 0 8px rgba(56, 217, 124, 0.85);
+}
+
+/* ==================== 1/4-INCH SIGNAL TAP JACK STRIP ==================== */
+.tap-strip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 7px 10px;
+  background: linear-gradient(180deg, #0d100d 0%, #121612 100%);
+  border: 1px solid #303930;
+  border-top-color: #090c09;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 232, 198, 0.06);
+}
+
+/* Turned Brass Panel Grommet anchoring the braided cloth tap cord */
+.tap-grommet {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #090705 0%, #090705 34%, #7a5a2b 40%, #dcb671 64%, #4f3817 86%, #14100b 100%);
+  border: 1px solid #0b0907;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 240, 200, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+  z-index: 2;
+}
+
+.tap-strip-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tap-jacks {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.jack-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.1s ease, opacity 0.12s ease;
+}
+
+.jack-btn:hover:not(.standby) {
+  color: var(--text-silk);
+}
+
+.jack-btn.standby {
+  opacity: 0.42;
+}
+
+.jack-socket {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #050504 0%, #050504 36%, #595249 40%, #9b9184 58%, #3c362f 75%, #1a1714 100%);
+  border: 1px solid #090807;
+  box-shadow:
+    0 0 0 1.5px rgba(145, 72, 34, 0.35),
+    0 2px 3px rgba(0, 0, 0, 0.8);
+  flex-shrink: 0;
+  transition: box-shadow 0.15s ease;
+}
+
+/* Hex nut subtle gleam */
+.jack-socket::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #050504;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+.jack-btn.active {
+  color: var(--amber-hi);
+}
+
+.jack-btn.active .jack-socket {
+  box-shadow:
+    0 0 0 2px var(--amber),
+    0 0 10px rgba(242, 157, 44, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Seated plug cap when active */
+.jack-btn.active .jack-socket::after {
+  inset: 3px;
+  background: radial-gradient(circle at 35% 30%, #e0b872, #8c5d23 70%, #3d240a 100%);
+  box-shadow: 0 0 4px rgba(255, 200, 100, 0.6);
+}
+
+.tap-cable-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* ==================== DUAL BRIDGE VU METERS (SMOKED GLASS BEZEL) ==================== */
+.vu-bridge-unit {
+  background: linear-gradient(180deg, #0b0a08 0%, #12100d 100%);
+  border: 1px solid #3b332b;
+  border-top-color: #070605;
+  border-radius: 4px;
+  padding: 5px 9px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(255, 232, 198, 0.07);
+}
+
+/* Subtle smoked-glass glare & hairline scratch across VU bezel */
+.vu-bridge-unit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(168deg, rgba(255, 240, 215, 0.05) 0%, transparent 32%),
+    linear-gradient(12deg, transparent 74%, rgba(255, 224, 180, 0.03) 74.5%, transparent 75.5%);
+}
+
+.meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meter-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.meter-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-bone);
+}
+
+.meter-db {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-hi);
+  text-shadow: 0 0 6px rgba(242, 157, 44, 0.35);
+}
+
+.meter-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.vu-track {
+  position: relative;
+  height: 13px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #1c8f4c 0%,
+    #36d679 58%,
+    #e0a426 76%,
+    #f5911f 88%,
+    #e84435 94%,
+    #d6281c 100%
+  );
+  border: 1px solid #241f1a;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.vu-mask {
+  position: absolute;
+  inset: 0;
+  background: #141210;
+  transform-origin: right center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+
+.vu-segments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 5px,
+    #090807 5px,
+    #090807 7px
+  );
+}
+
+.vu-peak-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-100%);
+  opacity: 0;
+  will-change: transform;
+}
+
+.vu-peak-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: #fff6dc;
+  box-shadow: 0 0 6px rgba(255, 232, 168, 0.9);
+}
+
+.vu-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-muted);
+  padding: 0 1px;
+  user-select: none;
+}
+
+/* ==================== CUSTOM SKEUOMORPHIC ROTARY KNOBS ==================== */
+.knob-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.knob-cell {
+  background: linear-gradient(180deg, rgba(14, 12, 10, 0.72), rgba(9, 8, 7, 0.9));
+  border: 1px solid #312822;
+  border-top-color: #171310;
+  border-radius: 4px;
+  padding: 9px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(255, 232, 198, 0.05);
+}
+
+.knob-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-bone);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.rotary-knob {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.rotary-knob.knob-sm {
+  width: 46px;
+  height: 46px;
+}
+
+.rotary-knob:focus-visible .knob-housing {
+  box-shadow:
+    0 0 0 2px var(--amber-hi),
+    0 5px 12px rgba(0, 0, 0, 0.9);
+}
+
+.knob-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.knob-tick {
+  stroke: rgba(186, 170, 148, 0.28);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.knob-tick.major {
+  stroke: rgba(220, 198, 168, 0.54);
+  stroke-width: 1.3;
+}
+
+.knob-tick.zero {
+  stroke: var(--brass-hi);
+  stroke-width: 1.5;
+}
+
+.knob-ring-track {
+  fill: none;
+  stroke: #1e1a16;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.knob-ring-arc {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(242, 157, 44, 0.6));
+}
+
+.rotary-knob[data-accent="green"] .knob-ring-arc {
+  stroke: var(--green);
+  filter: drop-shadow(0 0 3px rgba(56, 217, 124, 0.6));
+}
+
+.rotary-knob[data-accent="cyan"] .knob-ring-arc {
+  stroke: var(--cyan);
+  filter: drop-shadow(0 0 3px rgba(76, 201, 240, 0.6));
+}
+
+.rotary-knob[data-accent="copper"] .knob-ring-arc {
+  stroke: #e87a3d;
+  filter: drop-shadow(0 0 3px rgba(232, 122, 61, 0.6));
+}
+
+/* Stationary Machined Knob Housing (fixed cast shadow & outer chamfer — NEVER rotates) */
+.knob-housing {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #151210;
+  border: 1.5px solid #0b0908;
+  box-shadow:
+    0 5px 11px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 232, 195, 0.11),
+    0 0 0 1px rgba(255, 235, 205, 0.05);
+  overflow: hidden;
+  transition: border-color 0.1s ease;
+}
+
+.rotary-knob.knob-sm .knob-housing {
+  width: 28px;
+  height: 28px;
+}
+
+.rotary-knob.is-dragging .knob-housing {
+  border-color: var(--amber-border);
+}
+
+/* Rotating Knurled Skirt + Recessed Luminescent Pointer (only element that rotates!) */
+.knob-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 244, 224, 0.11) 0deg 4deg,
+      rgba(0, 0, 0, 0.42) 4deg 8deg
+    ),
+    radial-gradient(circle at 50% 50%, #3d3730 0%, #2c2722 68%, #181512 100%);
+  will-change: transform;
+}
+
+/* Concentric lathe-turned inner cap face (radially symmetric so rotation never shifts specular light) */
+.knob-rotor::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 245, 228, 0.045) 0px,
+      rgba(255, 245, 228, 0.045) 1px,
+      rgba(0, 0, 0, 0.07) 1px,
+      rgba(0, 0, 0, 0.07) 2px
+    ),
+    radial-gradient(circle at 50% 50%, #3c3630 0%, #26221e 72%, #191613 100%);
+  border: 1px solid rgba(0, 0, 0, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 238, 210, 0.08);
+}
+
+.rotary-knob.knob-sm .knob-rotor::before {
+  inset: 3px;
+}
+
+/* Recessed Luminescent Pointer Line */
+.knob-rotor::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2.5px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #fff6e6 0%, #f5cfa0 100%);
+  box-shadow:
+    0 0 5px rgba(255, 210, 130, 0.75),
+    0 0 0 0.75px rgba(0, 0, 0, 0.85);
+}
+
+.rotary-knob[data-accent="green"] .knob-rotor::after {
+  background: linear-gradient(180deg, #e5fff0 0%, var(--green-hi) 100%);
+  box-shadow: 0 0 5px rgba(56, 217, 124, 0.8), 0 0 0 0.75px rgba(0, 0, 0, 0.85);
+}
+
+.rotary-knob[data-accent="cyan"] .knob-rotor::after {
+  background: linear-gradient(180deg, #e8fbff 0%, var(--cyan-hi) 100%);
+  box-shadow: 0 0 5px rgba(76, 201, 240, 0.8), 0 0 0 0.75px rgba(0, 0, 0, 0.85);
+}
+
+.rotary-knob[data-accent="copper"] .knob-rotor::after {
+  background: linear-gradient(180deg, #fff0e3 0%, #ffad78 100%);
+  box-shadow: 0 0 5px rgba(232, 122, 61, 0.8), 0 0 0 0.75px rgba(0, 0, 0, 0.85);
+}
+
+.rotary-knob.knob-sm .knob-rotor::after {
+  top: 3px;
+  width: 2px;
+  height: 9px;
+}
+
+/* Stationary Fixed-Angle Top-Left Studio Lighting Dome Overlay */
+.knob-lighting {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 246, 228, 0.28) 0%, rgba(255, 240, 212, 0.08) 32%, transparent 56%),
+    radial-gradient(circle at 74% 78%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.22) 42%, transparent 72%);
+  box-shadow:
+    inset 1.5px 1.5px 2.5px rgba(255, 242, 218, 0.26),
+    inset -2px -2.5px 4px rgba(0, 0, 0, 0.78);
+}
+
+.knob-vfd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-hi);
+  background: var(--bg-vfd);
+  border: 1px solid #2c251e;
+  border-radius: 2px;
+  padding: 2px 7px;
+  min-width: 58px;
+  text-align: center;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.knob-vfd.green { color: var(--green-hi); }
+.knob-vfd.cyan { color: var(--cyan-hi); }
+
+/* ==================== FELT-SLOT MIXER FADERS & CONCAVE CONSOLE CAPS ==================== */
+input[type="range"].hw-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"].hw-fader::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, transparent 38%, #040303 38%, #040303 62%, transparent 62%),
+    linear-gradient(90deg, rgba(164, 82, 38, 0.22) 0%, transparent 10%, transparent 90%, rgba(164, 82, 38, 0.22) 100%),
+    linear-gradient(180deg, #070605 0%, #161411 100%);
+  border: 1px solid #352e27;
+  border-bottom-color: #4b4238;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.96),
+    0 1px 0 rgba(255, 232, 198, 0.05);
+}
+
+/* Concave anodized console fader cap with specular ridge bevels */
+input[type="range"].hw-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background:
+    /* Center luminous indicator hairline */
+    linear-gradient(90deg, transparent 45%, #12100e 45%, #12100e 55%, transparent 55%),
+    /* Concave scooped center finger valley */
+    linear-gradient(
+      90deg,
+      #8e8478 0%,
+      #b5aba0 14%,
+      #595148 28%,
+      #2a2621 44%,
+      #221f1b 56%,
+      #595148 72%,
+      #9c9285 86%,
+      #5a5248 100%
+    );
+  border: 1px solid #0e0c0a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, 0.48),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 3px 6px rgba(0, 0, 0, 0.88);
+}
+
+input[type="range"].hw-fader.fader-green::-webkit-slider-thumb {
+  background:
+    linear-gradient(90deg, transparent 44%, var(--green-hi) 44%, var(--green) 56%, transparent 56%),
+    linear-gradient(90deg, #7d776f 0%, #a59d93 14%, #504941 28%, #26231e 44%, #1e1b18 56%, #504941 72%, #8e867c 86%, #4e4840 100%);
+}
+
+input[type="range"].hw-fader.fader-cyan::-webkit-slider-thumb {
+  background:
+    linear-gradient(90deg, transparent 44%, var(--cyan-hi) 44%, var(--cyan) 56%, transparent 56%),
+    linear-gradient(90deg, #7d776f 0%, #a59d93 14%, #504941 28%, #26231e 44%, #1e1b18 56%, #504941 72%, #8e867c 86%, #4e4840 100%);
+}
+
+input[type="range"].hw-fader.fader-amber::-webkit-slider-thumb {
+  background:
+    linear-gradient(90deg, transparent 44%, var(--amber-hi) 44%, var(--amber) 56%, transparent 56%),
+    linear-gradient(90deg, #877c70 0%, #afa294 14%, #554c43 28%, #28231e 44%, #201c18 56%, #554c43 72%, #968a7d 86%, #524940 100%);
+}
+
+input[type="range"].hw-fader::-moz-range-track {
+  height: 8px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, transparent 38%, #040303 38%, #040303 62%, transparent 62%),
+    #0b0a08;
+  border: 1px solid #352e27;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.96);
+}
+
+input[type="range"].hw-fader::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 44%, var(--amber-hi) 44%, var(--amber) 56%, transparent 56%),
+    linear-gradient(90deg, #877c70 0%, #afa294 14%, #554c43 28%, #28231e 44%, #201c18 56%, #554c43 72%, #968a7d 86%, #524940 100%);
+  border: 1px solid #0e0c0a;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 228, 0.45), 0 3px 6px rgba(0, 0, 0, 0.88);
+}
+
+.fader-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--text-faint);
+  padding: 2px 3px 0;
+  user-select: none;
+  margin-top: -2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(218, 200, 174, 0.22) 0px,
+    rgba(218, 200, 174, 0.22) 1px,
+    transparent 1px,
+    transparent 6.25%
+  );
+  background-size: calc(100% - 8px) 3px;
+  background-position: 4px 0;
+  background-repeat: no-repeat;
+}
+
+.fader-ticks > span {
+  position: relative;
+  padding-top: 3px;
+}
+
+.fader-ticks > span::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  background: rgba(218, 200, 174, 0.4);
+  transform: translateX(-50%);
+}
+
+/* ==================== SILICONE PRESET KEYS & MPC ROLE PADS ==================== */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.preset-pad {
+  position: relative;
+  appearance: none;
+  text-align: left;
+  background: linear-gradient(180deg, #2b2520 0%, #1d1916 100%);
+  border: 1px solid #3c332b;
+  border-top-color: #52463c;
+  border-radius: 3px;
+  padding: 6px 8px 6px 11px;
+  color: var(--text-silk);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 198, 0.08), 0 2px 4px rgba(0, 0, 0, 0.55);
+  transition: all 0.08s ease;
+}
+
+.preset-pad::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #463c33;
+}
+
+.preset-pad:hover {
+  background: linear-gradient(180deg, #352e27 0%, #241f1b 100%);
+  border-color: #695848;
+}
+
+.preset-pad.active {
+  background: linear-gradient(180deg, #382513 0%, #24170c 100%);
+  border-color: var(--amber);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.75),
+    0 0 10px rgba(242, 157, 44, 0.24);
+}
+
+.preset-pad.active::before {
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(242, 157, 44, 0.85);
+}
+
+.preset-pad.loading {
+  border-color: var(--cyan);
+}
+
+.preset-pad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.preset-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-silk);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-pad.active .preset-name {
+  color: var(--amber-hi);
+}
+
+.preset-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.preset-role-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #120f0d;
+  border: 1px solid #352d26;
+  color: var(--text-bone);
+}
+
+.preset-pad.active .preset-role-tag {
+  border-color: var(--amber-border);
+  color: var(--amber-hi);
+}
+
+.preset-desc {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* MPC Recessed Silicone Role Matrix Pads */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px;
+  border-radius: 4px;
+  background: #0b0908;
+  border: 1px solid #2b231d;
+  border-top-color: #070605;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(255, 224, 190, 0.06);
+}
+
+.role-pad {
+  position: relative;
+  appearance: none;
+  background: linear-gradient(180deg, #2b2622 0%, #1a1715 72%, #151210 100%);
+  border: 1.5px solid #3b332c;
+  border-top-color: #544940;
+  border-bottom-color: #100e0c;
+  border-radius: 3px;
+  padding: 10px 6px 9px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+  box-shadow:
+    0 0 0 1px #080706,
+    inset 0 1px 0 rgba(255, 236, 208, 0.11),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55),
+    0 3px 6px rgba(0, 0, 0, 0.8);
+  transition: background 0.08s ease, border-color 0.08s ease, color 0.08s ease, box-shadow 0.1s ease, transform 0.06s ease;
+}
+
+.role-pad:hover {
+  border-color: #695b4f;
+  color: var(--text-silk);
+}
+
+.role-pad:active {
+  transform: translateY(1px);
+}
+
+.role-led {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2c2621;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.role-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.role-pad.active-bass {
+  background: linear-gradient(180deg, #3c2812 0%, #24170a 100%);
+  border-color: var(--amber);
+  color: var(--amber-hi);
+  box-shadow:
+    0 0 0 1px rgba(242, 157, 44, 0.45),
+    0 0 14px rgba(242, 157, 44, 0.34),
+    inset 0 0 10px rgba(242, 157, 44, 0.22),
+    inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+.role-pad.active-bass .role-led {
+  background: var(--amber-hi);
+  box-shadow: 0 0 9px var(--amber);
+}
+
+.role-pad.active-drums {
+  background: linear-gradient(180deg, #173824 0%, #0d2115 100%);
+  border-color: var(--green);
+  color: var(--green-hi);
+  box-shadow:
+    0 0 0 1px rgba(56, 217, 124, 0.42),
+    0 0 14px rgba(56, 217, 124, 0.3),
+    inset 0 0 10px rgba(56, 217, 124, 0.2),
+    inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+.role-pad.active-drums .role-led {
+  background: var(--green-hi);
+  box-shadow: 0 0 9px var(--green);
+}
+
+.role-pad.active-other {
+  background: linear-gradient(180deg, #153442 0%, #0b1f29 100%);
+  border-color: var(--cyan);
+  color: var(--cyan-hi);
+  box-shadow:
+    0 0 0 1px rgba(76, 201, 240, 0.42),
+    0 0 14px rgba(76, 201, 240, 0.3),
+    inset 0 0 10px rgba(76, 201, 240, 0.2),
+    inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+.role-pad.active-other .role-led {
+  background: var(--cyan-hi);
+  box-shadow: 0 0 9px var(--cyan);
+}
+
+.role-pad.active-masked {
+  background: linear-gradient(180deg, #312348 0%, #1c132b 100%);
+  border-color: var(--violet);
+  color: var(--violet-hi);
+  box-shadow:
+    0 0 0 1px rgba(182, 141, 245, 0.42),
+    0 0 14px rgba(182, 141, 245, 0.3),
+    inset 0 0 10px rgba(182, 141, 245, 0.2),
+    inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+.role-pad.active-masked .role-led {
+  background: var(--violet-hi);
+  box-shadow: 0 0 9px var(--violet);
+}
+
+/* ==================== SEGMENTED CHANNEL SELECTOR & METAL FLIP SWITCH ==================== */
+.seg-group {
+  display: inline-flex;
+  background: #0c0b09;
+  border: 1px solid #352e27;
+  border-radius: 3px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.08s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-silk);
+}
+
+.seg-btn.active {
+  background: linear-gradient(180deg, #3c2914, #26190c);
+  border-color: var(--amber-border);
+  color: var(--amber-hi);
+}
+
+/* Metal Toggle Switch (Text Mapper / Auto-Scale / Fill) */
+.flip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-bone);
+}
+
+.flip-toggle input {
+  appearance: none;
+  position: relative;
+  width: 30px;
+  height: 15px;
+  border-radius: 999px;
+  background: #0b0a08;
+  border: 1px solid #443b32;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.flip-toggle input::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bdb4a8, #5a5248 75%, #2b2621 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.flip-toggle input:checked {
+  border-color: var(--amber-border);
+  background: #2c1e0e;
+}
+
+.flip-toggle input:checked::after {
+  transform: translateX(14px);
+  background: radial-gradient(circle at 35% 30%, #fff0cc, var(--amber) 72%, #8a4b0b 100%);
+  box-shadow: 0 0 6px rgba(242, 157, 44, 0.75);
+}
+
+/* ==================== RECESSED VFD TEXT, SELECT & NUMBER INPUTS ==================== */
+.vfd-input,
+.hw-select,
+.hw-num {
+  background: linear-gradient(180deg, #090807 0%, #100f0d 100%);
+  border: 1px solid #3a322a;
+  border-top-color: #090807;
+  border-radius: var(--radius-sm);
+  color: var(--text-silk);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 6px 9px;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.vfd-input {
+  font-family: var(--font-mono);
+  color: #b7f5ce;
+  text-shadow: 0 0 6px rgba(72, 232, 134, 0.25);
+}
+
+.vfd-input::placeholder {
+  color: #5f6e62;
+  text-shadow: none;
+}
+
+.vfd-input:focus,
+.hw-select:focus,
+.hw-num:focus {
+  border-color: var(--amber);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 157, 44, 0.35);
+}
+
+.vfd-input.dirty {
+  border-color: var(--amber);
+  color: var(--amber-hi);
+}
+
+.hw-select option {
+  background: #171412;
+  color: var(--text-silk);
+}
+
+/* WAV Audio Reference Tape Slot */
+.wav-tape-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, #100d0b 0%, #171310 100%);
+  border: 1px dashed #4f4134;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.wav-tape-slot.dragover {
+  border-style: solid;
+  border-color: var(--cyan);
+  background: rgba(20, 48, 62, 0.55);
+}
+
+.wav-tape-slot.has-ref {
+  border-style: solid;
+  border-color: var(--cyan-border);
+  background: linear-gradient(180deg, #101e24, #0c171c);
+}
+
+.wav-drop-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wav-ref-name {
+  color: var(--cyan-hi);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wav-drop-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* ==================== REEL-TO-REEL TAPE RECORDER DECK ==================== */
+.reel-deck {
+  background: linear-gradient(180deg, #141210 0%, #0d0c0a 100%);
+  border: 1px solid #352e27;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.88);
+}
+
+.reel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reel-transport-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding: 2px 6px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(44, 34, 24, 0.25), transparent 70%),
+    #080706;
+  border: 1px solid #2b251f;
+  border-top-color: #050404;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.92);
+}
+
+.tape-deck-svg {
+  width: 100%;
+  max-width: 290px;
+  height: 54px;
+  display: block;
+}
+
+.tape-reel-rotor.reel-left {
+  transform-origin: 42px 24px;
+}
+
+.tape-reel-rotor.reel-right {
+  transform-origin: 238px 24px;
+}
+
+.reel-deck.is-recording .tape-reel-rotor {
+  animation: reelSpin 2.4s linear infinite;
+}
+
+.reel-deck.is-recording .tape-ribbon-group {
+  animation: tapeFlutter 0.16s ease-in-out infinite;
+}
+
+.reel-deck.is-recording .tape-ribbon-sheen {
+  animation: tapeSheen 0.42s linear infinite;
+}
+
+.reel-tally-center {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.tally-lamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.reel-deck.is-recording .tally-lamp {
+  color: var(--red-hi);
+}
+
+.reel-deck.is-recording .tally-lamp .jewel-led {
+  background: radial-gradient(circle at 32% 30%, #ffd9d5 0%, var(--red) 52%, #7a1811 100%);
+  box-shadow: 0 0 10px rgba(232, 76, 61, 0.95);
+  animation: hwPulse 1s infinite ease-in-out;
+}
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.rec-card {
+  background: #171512;
+  border: 1px solid #302923;
+  border-radius: 3px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rec-card.recording {
+  border-color: var(--red-border);
+  background: linear-gradient(180deg, #2b1412, #1b0d0c);
+}
+
+.rec-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5a3833;
+  flex-shrink: 0;
+}
+
+.rec-card.recording .rec-dot {
+  background: var(--red-hi);
+  box-shadow: 0 0 8px var(--red);
+  animation: hwPulse 0.95s infinite ease-in-out;
+}
+
+.rec-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.rec-timer {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-hi);
+}
+
+.rec-card.recording .rec-timer {
+  color: var(--red-hi);
+}
+
+.rec-file {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

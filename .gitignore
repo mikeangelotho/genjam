@@ -1,0 +1,29 @@
+# Build outputs
+build/
+build-*/
+out/
+CMakeUserPresets.json
+
+# Compiled binaries and MSVC / Ninja artifacts
+*.exe
+*.dll
+*.lib
+*.pdb
+*.obj
+*.ilk
+*.exp
+*.ninja_deps
+*.ninja_log
+
+# Local models, recordings, and temporary files
+models/*.gguf
+recordings/*.wav
+*.tmp
+
+# IDE & OS metadata
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
