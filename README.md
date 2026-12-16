@@ -2,6 +2,18 @@
 
 Unified real-time guitar DSP visualizer and CUDA **Google Magenta RealTime 3** accompaniment rig inside a weathered, 19-inch studio hardware rack.
 
+![GenJam 19-inch studio rack and CRT Scope](docs/screenshots/rack-scope.webp)
+
+## Screenshots
+
+| Magenta RT-3, 3CH Mixer & Patchbay | Fullscreen ASCII Cascade |
+| :---: | :---: |
+| ![Magenta RT-3 neural accompaniment, 3-channel mixer with reel-to-reel deck, and Studio Patchbay](docs/screenshots/magenta-mixer.webp) | ![Fullscreen Bayer-dithered harmonic ASCII Cascade with performance HUD](docs/screenshots/ascii-cascade.webp) |
+
+**Bitbend Media Deck** — Audio-reactive Harmonic Bits, Bitplane, and JPEG DQT glitch engine:
+
+![GenJam Bitbend Deck warping media inside the CRT hood](docs/screenshots/bitbend.webp)
+
 ## Operating Modes
 
 Switch modes cleanly at launch or live from the top rack router (`Alt+1` / `Alt+2` / `Alt+3`):
