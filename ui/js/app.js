@@ -1,6 +1,6 @@
 /**
  * GenJam Studio Rack Controller
- * Coordinates Unit 01 (Master Router), Unit 02 (Jam-Ear MK-II CRT Visualizer),
+ * Coordinates Unit 01 (Master Router), Unit 02 (GenJam CRT Visualizer),
  * Unit 03 (Magenta RT-3 Neural Engine), Unit 04 (Rust-Line 3CH Mixer & Reel Deck),
  * and Unit 05 (Studio Patchbay & CUDA Core).
  */
@@ -50,7 +50,7 @@ const dom = {
   errorBannerText: $('errorBannerText'),
   btnDismissError: $('btnDismissError'),
 
-  // Unit 02: Jam-Ear MK-II CRT Visualizer
+  // Unit 02: GenJam CRT Visualizer
   unitScope: $('unitScope'),
   btnEngageViz: $('btnEngageViz'),
   tapJackInput: $('tapJackInput'),
@@ -750,7 +750,7 @@ async function switchOperatingMode(nextMode, unloadGpu = false) {
   }
 }
 
-// ==================== UNIT 02: JAM-EAR MK-II VISUALIZERS ====================
+// ==================== UNIT 02: GENJAM CRT VISUALIZERS ====================
 function handleBitbendStatusChange(status) {
   if (!status) return;
   const st = typeof status === 'object' ? status : {};

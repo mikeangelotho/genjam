@@ -530,7 +530,7 @@ function updateRearPatchbayDiagram(s) {
   // Input -> Preamp (always hot)
   setSvgCable('pbInToPre', true, '#e89d3c', true);
 
-  // Preamp -> Jam-Ear DSP (lit when viz active & tap uses input or mix)
+  // Preamp -> GenJam DSP (lit when viz active & tap uses input or mix)
   const preToDsp = s.vizOn && (s.vizTap === 'input' || s.vizTap === 'mix');
   setSvgCable('pbPreToDsp', preToDsp, '#45db84', true);
 
@@ -538,7 +538,7 @@ function updateRearPatchbayDiagram(s) {
   const preToMag = s.magOn && s.listening;
   setSvgCable('pbPreToMag', preToMag, '#e87a3d', !s.booting);
 
-  // Magenta CUDA -> Jam-Ear DSP (lit when viz active & mag on & tap is band or mix)
+  // Magenta CUDA -> GenJam DSP (lit when viz active & mag on & tap is band or mix)
   const magToDsp = s.vizOn && s.magOn && (s.vizTap === 'band' || s.vizTap === 'mix');
   setSvgCable('pbMagToDsp', magToDsp, '#55cef2', true);
 

@@ -116,7 +116,7 @@ static_assert(sizeof(VizBinaryPacket) == 3392, "VizBinaryPacket must be exactly 
 
 VizBinaryPacket pack_viz_packet(const VizTelemetry & t) noexcept;
 
-// Full jam-ear real-time DSP analyzer ported to zero-allocation C++17:
+// Zero-allocation C++17 real-time DSP analyzer:
 // - Precomputed radix-2 Cooley-Tukey FFT plans (1024-pt onset + 8192-pt high-res spectral)
 // - SuperFlux onset detection, spectral flatness, ZCR, crest factor, grit
 // - Phase-locked beat clock + autocorrelation BPM estimator (60..180 BPM) with median filter

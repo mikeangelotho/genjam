@@ -95,7 +95,7 @@ struct CliOptions {
 
 void print_usage() {
     std::cout <<
-R"(GenJam - Unified Live Guitar Visualizer (jam-ear) + Real-Time Magenta RT3 Accompaniment Rig
+R"(GenJam - Unified Live Audio DSP Visualizer + Real-Time Magenta RT3 Accompaniment Rig
 
 Usage:
   genjam [options]

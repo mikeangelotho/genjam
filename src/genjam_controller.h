@@ -113,7 +113,7 @@ struct ModeSwitchResult {
 };
 
 // Unified GenJam lifecycle & mode controller:
-// - Shares one WASAPI audio stream cleanly between jam-ear DSP analyzer and CUDA MRT3 engine
+// - Shares one WASAPI audio stream cleanly between the GenJam DSP analyzer and CUDA MRT3 engine
 // - Supports VisualizerOnly (0 MB VRAM, 0 GPU compute), MagentaOnly (0 DSP FFT CPU), and Both
 // - Supports instant async boot so the Reason rack UI opens in <0.5s while CUDA warms up
 class GenJamController {

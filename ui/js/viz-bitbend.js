@@ -1,5 +1,5 @@
 // GenJam — Real-Time Audio-Driven Media Container Bitbend Visualizer
-// Faithful 1:1 port of jam-ear's bitbend.rs:
+// Real-time audio-reactive media container glitch pipelines:
 //   Mode 1 ('harmonic'): Harmonic Bits (radial bass/valence lens, 32-band relief, RGB split, Bayer LSB, 8x8 PCM f32 XOR)
 //   Mode 2 ('bitplane'): Bitplane Sculpture (anchored geometry, pure 0..6 bitplane Bayer carving + grit wave XOR)
 //   Mode 3 ('dqt'):      Codec DQT (real JPEG 0xFF 0xDB DQT & 0xFF 0xDA SOS marker parser + live audio mutation + off-thread decode)
@@ -357,7 +357,7 @@ function sampleLutF32(src, len, startFrac, spanFrac, out) {
 }
 
 /**
- * Exact port of jam-ear's parse_jpeg_markers (bitbend.rs lines 900-984).
+ * Parses JPEG quantization and scan markers (parse_jpeg_markers).
  * Finds all 8-bit 0xFF 0xDB (DQT) 64-byte table ranges, pads 64 zero bytes before 0xFF 0xD9 (EOI),
  * and builds an Int32Array of safe SOS entropy scan byte offsets.
  * @param {Uint8Array} raw
@@ -439,7 +439,7 @@ function parseJpegMarkers(raw) {
   const eoi = eoiPos >= 0 ? eoiPos : raw.length;
   const padded = new Uint8Array(raw.length + 64);
   padded.set(raw.subarray(0, eoi), 0);
-  // [eoi .. eoi + 64) stays 0x00 (padding guard before EOI, identical to jam-ear)
+  // [eoi .. eoi + 64) stays 0x00 (padding guard before EOI)
   if (eoi < raw.length) {
     padded.set(raw.subarray(eoi), eoi + 64);
   }
@@ -1687,7 +1687,7 @@ export class BitbendVisualizer {
     const peak = Number.isFinite(vf.peak) ? vf.peak : 0.0;
     const flux = Number.isFinite(vf.flux) ? vf.flux : 0.0;
 
-    // Continuous proportional envelope (zero binary cliffs, exact jam-ear coefficients)
+    // Continuous proportional envelope (zero binary cliffs)
     const dbNorm = clamp((db + 52.0) / 36.0, 0.0, 1.0);
     const attackLift = Math.min(flux * 0.025, 0.25) * dbNorm;
     const targetEnv = clamp(dbNorm * Math.sqrt(dbNorm) + attackLift, 0.0, 1.0);
@@ -2000,7 +2000,7 @@ export class BitbendVisualizer {
           bmp = null;
         }
 
-        // Exact jam-ear fallback: undo 1..3 SOS byte nudges and decode DQT-only cleanly
+        // Safe fallback: undo 1..3 SOS byte nudges and decode DQT-only cleanly
         if ((!bmp || bmp.width !== w || bmp.height !== h) && touchedCount > 0) {
           if (bmp) {
             try { bmp.close(); } catch (_) {}
@@ -2056,7 +2056,7 @@ export class BitbendVisualizer {
     ctx.imageSmoothingQuality = 'medium';
 
     if (this._fillScreen) {
-      // Cover crop (exact port of jam-ear compute_cover_uv)
+      // Cover crop (compute_cover_uv)
       const vpAspect = vpW / Math.max(vpH, 1);
       const imgAspect = imgW / Math.max(imgH, 1);
       if (vpAspect > imgAspect) {
@@ -2069,7 +2069,7 @@ export class BitbendVisualizer {
         ctx.drawImage(source, sx, 0, visibleW, imgH, 0, 0, vpW, vpH);
       }
     } else {
-      // Letterbox / pillarbox fit (exact port of jam-ear compute_draw_rect)
+      // Letterbox / pillarbox fit (compute_draw_rect)
       const scale = Math.min(vpW / Math.max(imgW, 1), vpH / Math.max(imgH, 1));
       const dw = imgW * scale;
       const dh = imgH * scale;

@@ -18,16 +18,16 @@ constexpr size_t kFrameFloats = kFrameSamples * 2;      // interleaved stereo fl
 constexpr double kFrameDurationMs = 40.0;
 
 // GenJam operating modes:
-// - VisualizerOnly: WASAPI capture + jam-ear DSP analyzer only (0% GPU inference, 0 MB VRAM if unloaded)
+// - VisualizerOnly: WASAPI capture + GenJam DSP analyzer only (0% GPU inference, 0 MB VRAM if unloaded)
 // - MagentaOnly:    WASAPI full-duplex + CUDA Magenta RT3 only (DSP analyzer paused to save CPU)
-// - Both:           Full GenJam rig — shared WASAPI stream feeds both CUDA MRT3 and jam-ear DSP
+// - Both:           Full GenJam rig — shared WASAPI stream feeds both CUDA MRT3 and GenJam DSP
 enum class OperatingMode : int {
     VisualizerOnly = 0,
     MagentaOnly = 1,
     Both = 2,
 };
 
-// Audio source tapped into the jam-ear DSP visualizer pipeline:
+// Audio source tapped into the GenJam DSP visualizer pipeline:
 // - Input: Guitar / Mustang LT capture signal
 // - Band:  Magenta RT3 generated backing band (wet)
 // - Mix:   Blended Guitar + Band master mix

@@ -1,6 +1,6 @@
 # GenJam
 
-Unified real-time guitar DSP visualizer (**Jam-Ear MK-II**) and CUDA **Google Magenta RealTime 3** accompaniment rig inside a weathered, 19-inch studio hardware rack.
+Unified real-time guitar DSP visualizer and CUDA **Google Magenta RealTime 3** accompaniment rig inside a weathered, 19-inch studio hardware rack.
 
 ## Operating Modes
 

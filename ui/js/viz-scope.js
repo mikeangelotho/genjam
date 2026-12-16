@@ -1,5 +1,5 @@
 // GenJam — Vintage CRT Telemetry Oscilloscope, Onset Flux & 12-TET Chroma Visualizer
-// Faithful port of jam-ear's Scope view with aged Tektronix / Reason hardware CRT aesthetic.
+// Real-time oscilloscope, onset flux, and 12-TET chroma view with aged Tektronix / Reason hardware CRT aesthetic.
 // Zero per-frame heap allocations in the render hot path.
 
 const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -73,7 +73,7 @@ export class ScopeVisualizer {
     this._fluxRect = { x: 0, y: 0, w: 0, h: 0 };
     this._chromaRect = { x: 0, y: 0, w: 0, h: 0 };
 
-    // Auto-scale envelope matching jam-ear ScopeApp (fast attack, 0.96 decay, min 0.05)
+    // Auto-scale envelope (fast attack, 0.96 decay, min 0.05)
     this._displayScale = 0.1;
     this._lastRenderScale = 0.1;
     this._hasFrame = false;
@@ -548,7 +548,7 @@ export class ScopeVisualizer {
       this._captureSnapshot(vizFrame);
       this._hasFrame = true;
 
-      // Auto-scale envelope: fast attack, 0.96 decay, min 0.05 (exact jam-ear behavior)
+      // Auto-scale envelope: fast attack, 0.96 decay, min 0.05
       const peak = this._snap.peak;
       if (peak > this._displayScale) {
         this._displayScale = peak;
@@ -744,7 +744,7 @@ export class ScopeVisualizer {
     const n = s.fluxLen;
     const spanSec = (n * HOP_SAMPLES) / Math.max(1, s.sampleRate);
 
-    // Vertical -0.5s scrolling time gridlines (exact jam-ear spacing)
+    // Vertical -0.5s scrolling time gridlines
     if (spanSec > 0.5) {
       ctx.font = `9.5px ${FONT_MONO}`;
       ctx.textAlign = 'left';

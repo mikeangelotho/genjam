@@ -19,7 +19,7 @@ namespace {
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kTwoPi = 2.0 * kPi;
 
-// Musical key & triad correlation templates (exact match to jam-ear).
+// Musical key & triad correlation templates (Krumhansl-style major/minor profiles).
 constexpr std::array<float, 12> kMajKey = {
     5.0f, 2.0f, 3.5f, 2.0f, 4.5f, 4.0f, 2.0f, 4.5f, 2.0f, 3.5f, 1.5f, 4.0f
 };

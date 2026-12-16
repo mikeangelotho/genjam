@@ -1,5 +1,5 @@
 // GenJam — Full-Viewport Cascading ASCII Dither Visualizer
-// Faithful 1:1 port of jam-ear's push_cascade_slice, draw_ascii_cascade, and hsv_dithered_q16.
+// Full-viewport 4x4 Bayer-dithered harmonic ASCII waterfall with Q16 HSV color LUT.
 // Zero per-frame heap allocations in ring buffer & color LUT, batched horizontal text runs for 60 FPS.
 
 const CASCADE_BINS = 160;
@@ -14,7 +14,7 @@ const BAYER4 = [
 ];
 
 // Density-ordered ASCII vocabularies selected by tone grit (clean vs. overdrive/pick attack)
-// and wave polarity (positive vs. negative phase) — exact jam-ear ramps:
+// and wave polarity (positive vs. negative phase):
 const RAMP_CLEAN_POS = ' .,:;-~=()oO@';
 const RAMP_CLEAN_NEG = " .'`~-=cCo08@";
 const RAMP_GRIT_POS  = ' .,:;-/=*+#%@';
@@ -65,7 +65,7 @@ function remEuclid1(x) {
 
 /**
  * Convert HSV (0..1) -> ordered-dithered 16-step quantized 12-bit key into COLOR_Q16_CSS.
- * Exact port of jam-ear's hsv_dithered_q16.
+ * Ordered-dithered HSV-to-RGB color quantizer (16-level per channel).
  */
 function hsvDitheredQ16Key(h, s, v, bayerCentered) {
   const h6 = remEuclid1(h) * 6.0;
@@ -165,7 +165,7 @@ export class CascadeVisualizer {
     this._head = 0;
     this._count = 0;
 
-    // Continuous envelope & hue state matching jam-ear ScopeApp
+    // Continuous envelope & hue state
     this._displayScale = 0.1;
     this._smoothHue = 0.55;
     this._frameTick = 1; // so first live frame pushes slice immediately, then every 2nd frame (~30 rows/sec)
@@ -301,7 +301,7 @@ export class CascadeVisualizer {
     const beatPhase = Number.isFinite(vf.beatPhase) ? vf.beatPhase : 0.0;
     const flux = Number.isFinite(vf.flux) ? vf.flux : 0.0;
 
-    // Continuous fretboard pitch hue gliding + major/minor valence shift (exact jam-ear)
+    // Continuous fretboard pitch hue gliding + major/minor valence shift
     if (energy > 0.04) {
       const basePitchHue =
         pitchHz > 40.0 ? remEuclid1(0.56 - pitchNorm * 0.48) : 0.55;
@@ -413,7 +413,7 @@ export class CascadeVisualizer {
         this._displayScale = Math.max(this._displayScale * 0.96, 0.05);
       }
 
-      // Advance cascade every 2nd new DSP frame (~30 rows/sec) just like jam-ear
+      // Advance cascade every 2nd new DSP frame (~30 rows/sec)
       this._frameTick = (this._frameTick + 1) | 0;
       if ((this._frameTick & 1) === 0) {
         this._pushSlice(vizFrame, autoScale);
